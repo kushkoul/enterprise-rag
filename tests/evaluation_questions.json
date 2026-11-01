@@ -1,0 +1,102 @@
+[
+  {
+    "question": "How many sick leave days are employees entitled to?",
+    "expected_answer": "Employees are entitled to 6 days of sick leave per year.",
+    "should_find": true
+  },
+  {
+    "question": "How many earned leave days are employees entitled to?",
+    "expected_answer": "Employees are entitled to 18 days of earned leave per year.",
+    "should_find": true
+  },
+  {
+    "question": "How much earned leave can an employee in Pune carry forward?",
+    "expected_answer": "Employees in Pune can carry forward up to 45 days of earned leave.",
+    "should_find": true
+  },
+  {
+    "question": "What happens to earned leave when an employee leaves the company?",
+    "expected_answer": "Accumulated earned leave is encashed at separation and settled with the full and final settlement.",
+    "should_find": true
+  },
+  {
+    "question": "How many consecutive days of sick leave can an employee take?",
+    "expected_answer": "Sick leave cannot exceed 3 consecutive working days.",
+    "should_find": true
+  },
+  {
+    "question": "What documentation is required when sick leave exceeds three consecutive working days?",
+    "expected_answer": "A medical document must be provided and the manager must be informed.",
+    "should_find": true
+  },
+  {
+    "question": "Can sick leave be carried forward to the next leave year?",
+    "expected_answer": "No. Unused sick leave lapses at the end of the leave year.",
+    "should_find": true
+  },
+  {
+    "question": "Can sick leave be clubbed with earned leave?",
+    "expected_answer": "No. Sick leave cannot be clubbed with earned leave.",
+    "should_find": true
+  },
+  {
+    "question": "Is earned leave encashed when an employee resigns?",
+    "expected_answer": "Yes. Accumulated earned leave is encashed upon voluntary resignation and settled with the full and final settlement.",
+    "should_find": true
+  },
+  {
+    "question": "Can employees use sick leave for vacation?",
+    "expected_answer": "No. Sick leave cannot be used for vacation purposes.",
+    "should_find": true
+  },
+  {
+    "question": "How many earned leave days can an employee in Hyderabad carry forward?",
+    "expected_answer": "Employees in Hyderabad can carry forward up to 60 days.",
+    "should_find": true
+  },
+  {
+    "question": "How many earned leave days can an employee in Gurugram carry forward?",
+    "expected_answer": "Employees in Gurugram can carry forward up to 30 days.",
+    "should_find": true
+  },
+  {
+    "question": "Can employees take sick leave in half-day increments?",
+    "expected_answer": "Yes. Sick leave may be available in multiples of half-day, or 0.5 days.",
+    "should_find": true
+  },
+  {
+    "question": "What happens if an employee has insufficient sick leave balance?",
+    "expected_answer": "Leave Without Pay may be sanctioned with approval from the Manager and HR.",
+    "should_find": true
+  },
+  {
+    "question": "Can sick leave be encashed?",
+    "expected_answer": "No. Sick leave cannot be encashed.",
+    "should_find": true
+  },
+  {
+    "question": "What is the company's maternity leave policy?",
+    "expected_answer": null,
+    "should_find": false
+  },
+  {
+    "question": "What is the company's paternity leave policy?",
+    "expected_answer": null,
+    "should_find": false
+  },
+  {
+    "question": "What is the employee's annual bonus?",
+    "expected_answer": null,
+    "should_find": false
+  },
+  {
+    "question": "What is the company's work from home policy?",
+    "expected_answer": null,
+    "should_find": false
+  },
+  {
+    "question": "What is the notice period for employees?",
+    "expected_answer": null,
+    "should_find": false
+  }
+]
