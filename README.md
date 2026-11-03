@@ -1,12 +1,12 @@
 # Enterprise Document Intelligence & RAG Platform
 
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-1.0.0-009688.svg)](https://fastapi.tiangolo.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688.svg)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
 [![ChromaDB](https://img.shields.io/badge/ChromaDB-VectorStore-orange.svg)](https://www.trychroma.com/)
 [![Gemini](https://img.shields.io/badge/Google%20GenAI-Gemini%203.7%20Flash-4285F4.svg)](https://ai.google.dev/)
 
-An enterprise-grade Retrieval-Augmented Generation (RAG) platform designed for accurate, citation-backed natural language query resolution over internal organizational policy and operational documents.
+An enterprise-focused Retrieval-Augmented Generation (RAG) prototype designed for citation-backed natural language query resolution over internal organizational policy and operational documents.
 
 Built with **FastAPI**, **Sentence Transformers**, **ChromaDB**, **BM25 Lexical Retrieval**, **Cross-Encoder Reranking**, and **Google Gemini 3.7 Flash**, coupled with a **React 19 + Vite** web interface.
 
@@ -63,7 +63,7 @@ Built with **FastAPI**, **Sentence Transformers**, **ChromaDB**, **BM25 Lexical 
 [ Prompt Assembly with Internal Citation IDs ]
   ├── Grounding context formatted with [C1], [C2], ... tags
   ├── Strict grounding rules (<CRITICAL_RULES>) prohibiting external knowledge
-  └── Untrusted data delimiters (<context>, <user_question>) against prompt injection
+  └── Untrusted context handling: XML delimiters (<context>, <user_question>) and directives to mitigate prompt injection
        │
        ▼
 [ Gemini 3.7 Flash Generation ]
@@ -90,13 +90,14 @@ Built with **FastAPI**, **Sentence Transformers**, **ChromaDB**, **BM25 Lexical 
 - **Page-Level Traceability:** Every chunk maintains its origin page number, chunk index, and source document name.
 
 ### 2. Advanced Multi-Stage Retrieval
-- **Hybrid Search (Dense + Sparse):** Combines dense vector similarity (`all-MiniLM-L6-v2`) with sparse keyword matching (`BM25Okapi`).
+- **Hybrid Search (Dense + Sparse):** Combines persistent dense vector similarity (`all-MiniLM-L6-v2` in ChromaDB) with an in-memory sparse keyword index (`BM25Okapi`) dynamically refreshed from ChromaDB upon document upload and deletion.
 - **Reciprocal Rank Fusion (RRF):** Merges semantic and lexical candidate lists using reciprocal rank scores ($k = 60$) to balance exact terminology with conceptual meaning.
 - **Cross-Encoder Reranking:** Re-scores retrieved candidate pools using `cross-encoder/ms-marco-MiniLM-L-6-v2` for high-precision passage relevance.
 
 ### 3. Grounding, Security & Verified Citations
-- Grounded response generation with relevance-based rejection.
-- Prompt-injection-aware prompting with untrusted-context handling.
+
+- **Relevance-Based Rejection & Grounded Generation:** Enforces pre-generation distance thresholding ($\min(\text{distance}) \le 0.95$). If retrieved documents lack sufficient relevance, the request short-circuits with an unsupported-question fallback without consuming LLM quota. When relevant chunks are found, strict grounding rules require answers to be derived exclusively from the provided context.
+- **Untrusted Context Handling:** User queries and retrieved document excerpts are isolated within XML boundary tags (`<context>`, `<user_question>`) accompanied by explicit grounding directives to mitigate indirect prompt injection and maintain context separation.
 - **Programmatic Citation Resolution:** The LLM cites internal IDs (`[C1]`, `[C2]`), which the application resolves against real metadata into `[filename.pdf, Page X]`. Any out-of-bounds citation ID is detected and removed.
 
 ### 4. Interactive Interfaces
@@ -236,7 +237,7 @@ python scripts/test_grounding.py
 
 - **Document Formats:** Currently supports PDF files. Future milestones include DOCX, PPTX, and TXT loaders.
 - **Asynchronous Ingestion:** Current ingestion runs synchronously during upload. Planned integration with Celery / Redis or background worker tasks for multi-page bulk processing.
-- **Dynamic BM25 Reindexing:** In-memory BM25 index currently initializes upon application startup; dynamic incremental indexing upon file upload is targeted for Milestone 5.
+- **BM25 In-Memory Index:** The BM25 index is maintained in-memory and dynamically refreshed from ChromaDB upon document upload and deletion; persistent external lexical storage (e.g. Tantivy or Elasticsearch) is planned for large-scale distributed deployments.
 - **Authentication & RBAC:** Role-based access control and tenant isolation are planned for enterprise multi-user deployment.
 - **Containerization:** Planned Docker and docker-compose configurations for containerized deployment.
 
@@ -244,4 +245,4 @@ python scripts/test_grounding.py
 
 ## 📄 License
 
-This project is licensed under the Apache 2.0 License.
+This project is licensed under the Apache 2.0 License - see the [LICENSE](LICENSE) file for details.

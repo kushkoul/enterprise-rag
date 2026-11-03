@@ -292,6 +292,30 @@ def delete_document(
             registry
         )
 
+        # --------------------------------------------------
+        # 4. Refresh BM25 index with fallback eviction
+        # --------------------------------------------------
+
+        try:
+            rag_service.refresh_retriever()
+        except Exception as refresh_error:
+            logger.error(
+                "Document deleted from storage, but full BM25 refresh failed. Attempting in-memory eviction | "
+                "filename=%s | error=%s",
+                safe_filename,
+                refresh_error,
+            )
+            try:
+                rag_service.evict_document(safe_filename)
+            except Exception as evict_error:
+                logger.error(
+                    "BM25 in-memory eviction failed; invalidating BM25 index to prevent stale retrieval | "
+                    "filename=%s | error=%s",
+                    safe_filename,
+                    evict_error,
+                )
+                rag_service.invalidate_retriever()
+
         logger.info(
             "Document deleted successfully | "
             "filename=%s",
@@ -466,30 +490,66 @@ def upload_document(
         # 7. Ingest document
         # --------------------------------------------------
 
-        result = ingestion_service.ingest_pdf(
-            str(file_path)
-        )
+        ingested = False
+        try:
+            result = ingestion_service.ingest_pdf(
+                str(file_path)
+            )
+            ingested = True
 
-        # --------------------------------------------------
-        # 8. Register successfully processed document
-        # --------------------------------------------------
+            # Refresh BM25 index to make newly ingested chunks immediately searchable
+            rag_service.refresh_retriever()
 
-        registry[document_hash] = {
-            "filename": safe_filename,
-            "size": total_size,
-        }
+            # --------------------------------------------------
+            # 8. Register successfully processed document
+            # --------------------------------------------------
 
-        save_document_registry(
-            registry
-        )
+            registry[document_hash] = {
+                "filename": safe_filename,
+                "size": total_size,
+            }
 
-        logger.info(
-            "Document upload and ingestion successful | "
-            "filename=%s",
-            safe_filename,
-        )
+            save_document_registry(
+                registry
+            )
 
-        return result
+            logger.info(
+                "Document upload and ingestion successful | "
+                "filename=%s",
+                safe_filename,
+            )
+
+            return result
+
+        except Exception as error:
+            # If ingestion occurred but subsequent refresh or registration failed,
+            # roll back ChromaDB chunks to keep storage, registry, and BM25 consistent.
+            if ingested:
+                logger.warning(
+                    "Rolling back ChromaDB chunks for failed ingestion | filename=%s",
+                    safe_filename,
+                )
+                try:
+                    vector_store.delete_document(safe_filename)
+                    try:
+                        rag_service.refresh_retriever()
+                    except Exception as refresh_err:
+                        logger.warning(
+                            "Refresh failed during upload rollback. Evicting document | error=%s",
+                            refresh_err,
+                        )
+                        rag_service.evict_document(safe_filename)
+                except Exception as rollback_error:
+                    logger.error(
+                        "Rollback failed; invalidating retriever to prevent stale retrieval | filename=%s | error=%s",
+                        safe_filename,
+                        rollback_error,
+                    )
+                    try:
+                        rag_service.invalidate_retriever()
+                    except Exception as inv_err:
+                        logger.error("Failed to invalidate retriever: %s", inv_err)
+            raise
 
     # --------------------------------------------------
     # Preserve HTTP exceptions

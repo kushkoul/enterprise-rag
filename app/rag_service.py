@@ -29,10 +29,31 @@ class RAGService:
         )
         self.use_reranker = use_reranker
         self.reranker = CrossEncoderReranker() if use_reranker else None
-        
+
         self.llm = GeminiLLM()
 
         self.similarity_threshold = similarity_threshold
+
+    def refresh_retriever(self) -> None:
+        """
+        Refreshes the underlying hybrid retriever index from the vector store.
+        """
+        logger.info("Triggering refresh on HybridRetriever index...")
+        self.hybrid_retriever.refresh_index()
+
+    def evict_document(self, source: str) -> None:
+        """
+        Evicts a document from the underlying hybrid retriever's in-memory BM25 index.
+        """
+        logger.info("Triggering eviction of '%s' from HybridRetriever index...", source)
+        self.hybrid_retriever.evict_document(source)
+
+    def invalidate_retriever(self) -> None:
+        """
+        Invalidates the underlying hybrid retriever's BM25 index snapshot.
+        """
+        logger.warning("Invalidating HybridRetriever BM25 index...")
+        self.hybrid_retriever.invalidate_index()
 
     def query(
         self,
