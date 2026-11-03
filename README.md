@@ -95,8 +95,8 @@ Built with **FastAPI**, **Sentence Transformers**, **ChromaDB**, **BM25 Lexical 
 - **Cross-Encoder Reranking:** Re-scores retrieved candidate pools using `cross-encoder/ms-marco-MiniLM-L-6-v2` for high-precision passage relevance.
 
 ### 3. Grounding, Security & Verified Citations
-- **Hallucination Prevention:** Enforces pre-generation distance thresholding ($\le 0.95$). If retrieved documents lack sufficient relevance, the request short-circuits with an unsupported-question fallback without consuming LLM quota.
-- **Prompt Injection Defense:** External context and queries are isolated inside XML boundary tags with explicit rules preventing instruction override.
+- Grounded response generation with relevance-based rejection.
+- Prompt-injection-aware prompting with untrusted-context handling.
 - **Programmatic Citation Resolution:** The LLM cites internal IDs (`[C1]`, `[C2]`), which the application resolves against real metadata into `[filename.pdf, Page X]`. Any out-of-bounds citation ID is detected and removed.
 
 ### 4. Interactive Interfaces
