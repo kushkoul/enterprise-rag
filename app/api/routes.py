@@ -1,4 +1,5 @@
 from app.vectorstore.chroma_store import ChromaVectorStore
+from app.config import get_documents_dir, get_document_registry_path
 import hashlib
 import json
 import logging
@@ -20,10 +21,8 @@ router = APIRouter()
 # Configuration
 # --------------------------------------------------
 
-UPLOAD_DIR = Path("data/documents")
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-
-DOCUMENT_REGISTRY = Path("data/document_registry.json")
+UPLOAD_DIR = get_documents_dir()
+DOCUMENT_REGISTRY = get_document_registry_path()
 
 MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
 
@@ -32,10 +31,9 @@ MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
 # Services
 # --------------------------------------------------
 
-rag_service = RAGService()
-
-ingestion_service = DocumentIngestionService()
 vector_store = ChromaVectorStore()
+rag_service = RAGService(vector_store=vector_store)
+ingestion_service = DocumentIngestionService(vector_store=vector_store)
 
 
 # --------------------------------------------------
@@ -46,13 +44,14 @@ def load_document_registry() -> dict:
     """
     Load previously processed document hashes.
     """
+    registry_path = get_document_registry_path()
 
-    if not DOCUMENT_REGISTRY.exists():
+    if not registry_path.exists():
         return {}
 
     try:
 
-        with DOCUMENT_REGISTRY.open(
+        with registry_path.open(
             "r",
             encoding="utf-8",
         ) as file:
@@ -75,13 +74,14 @@ def save_document_registry(
     """
     Save processed document hashes.
     """
+    registry_path = get_document_registry_path()
 
-    DOCUMENT_REGISTRY.parent.mkdir(
+    registry_path.parent.mkdir(
         parents=True,
         exist_ok=True,
     )
 
-    with DOCUMENT_REGISTRY.open(
+    with registry_path.open(
         "w",
         encoding="utf-8",
     ) as file:
@@ -130,6 +130,41 @@ class QueryRequest(BaseModel):
         le=10,
         description="Number of document chunks to retrieve.",
     )
+
+
+# --------------------------------------------------
+# Health Endpoint
+# --------------------------------------------------
+
+@router.get("/health")
+def health_check():
+    """
+    Lightweight health and readiness probe.
+    Verifies API availability and core storage accessibility.
+    """
+    try:
+        if vector_store is None or vector_store.client is None:
+            raise HTTPException(
+                status_code=503,
+                detail="Vector store client is not initialized",
+            )
+        if not UPLOAD_DIR.exists():
+            raise HTTPException(
+                status_code=503,
+                detail="Upload storage directory is unavailable",
+            )
+        return {
+            "status": "healthy",
+            "service": "enterprise-rag-backend",
+        }
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.error("Health probe failure: %s", exc)
+        raise HTTPException(
+            status_code=503,
+            detail=f"Service unhealthy: {exc}",
+        )
 
 
 # --------------------------------------------------
@@ -276,7 +311,7 @@ def delete_document(
         # 2. Delete PDF
         # --------------------------------------------------
 
-        file_path = UPLOAD_DIR / safe_filename
+        file_path = get_documents_dir() / safe_filename
 
         file_path.unlink(
             missing_ok=True
@@ -387,46 +422,73 @@ def upload_document(
 
     safe_filename = Path(file.filename).name
 
-    file_path = UPLOAD_DIR / safe_filename
+    file_path = get_documents_dir() / safe_filename
 
     try:
 
         # --------------------------------------------------
-        # 4. Save uploaded file with size protection
+        # 4. Save uploaded file with content and size validation
         # --------------------------------------------------
 
         total_size = 0
+        first_chunk = True
 
-        with file_path.open("wb") as buffer:
+        try:
+            with file_path.open("wb") as buffer:
 
-            while chunk := file.file.read(
-                1024 * 1024
-            ):
+                while chunk := file.file.read(
+                    1024 * 1024
+                ):
+                    if first_chunk:
+                        # Validate PDF magic bytes: valid PDFs begin with %PDF- (or UTF-8 BOM + %PDF-)
+                        if not (chunk.startswith(b"%PDF-") or chunk.startswith(b"\xef\xbb\xbf%PDF-")):
+                            logger.warning(
+                                "Upload rejected: invalid PDF header signature | "
+                                "filename=%s",
+                                safe_filename,
+                            )
+                            raise HTTPException(
+                                status_code=400,
+                                detail="Invalid PDF content: file header missing %PDF- signature.",
+                            )
+                        first_chunk = False
 
-                total_size += len(chunk)
+                    total_size += len(chunk)
 
-                if total_size > MAX_FILE_SIZE:
+                    if total_size > MAX_FILE_SIZE:
 
-                    file_path.unlink(
-                        missing_ok=True
-                    )
+                        logger.warning(
+                            "Upload rejected: file too large | "
+                            "filename=%s | size=%d",
+                            safe_filename,
+                            total_size,
+                        )
 
-                    logger.warning(
-                        "Upload rejected: file too large | "
-                        "filename=%s | size=%d",
-                        safe_filename,
-                        total_size,
-                    )
+                        raise HTTPException(
+                            status_code=413,
+                            detail=(
+                                "File size exceeds "
+                                "the 10 MB limit."
+                            ),
+                        )
 
-                    raise HTTPException(
-                        status_code=413,
-                        detail=(
-                            "File size exceeds "
-                            "the 10 MB limit."
-                        ),
-                    )
+                    buffer.write(chunk)
 
-                buffer.write(chunk)
+            if total_size == 0:
+                logger.warning(
+                    "Upload rejected: empty file | filename=%s",
+                    safe_filename,
+                )
+                raise HTTPException(
+                    status_code=400,
+                    detail="Uploaded file is empty.",
+                )
+
+        except Exception:
+            file_path.unlink(
+                missing_ok=True
+            )
+            raise
 
         logger.info(
             "Document saved | "
@@ -522,33 +584,32 @@ def upload_document(
             return result
 
         except Exception as error:
-            # If ingestion occurred but subsequent refresh or registration failed,
+            # If ingestion occurred or failed during processing,
             # roll back ChromaDB chunks to keep storage, registry, and BM25 consistent.
-            if ingested:
-                logger.warning(
-                    "Rolling back ChromaDB chunks for failed ingestion | filename=%s",
+            logger.warning(
+                "Cleaning up ChromaDB chunks for failed ingestion | filename=%s",
+                safe_filename,
+            )
+            try:
+                vector_store.delete_document(safe_filename)
+                try:
+                    rag_service.refresh_retriever()
+                except Exception as refresh_err:
+                    logger.warning(
+                        "Refresh failed during upload rollback. Evicting document | error=%s",
+                        refresh_err,
+                    )
+                    rag_service.evict_document(safe_filename)
+            except Exception as rollback_error:
+                logger.error(
+                    "Rollback failed; invalidating retriever to prevent stale retrieval | filename=%s | error=%s",
                     safe_filename,
+                    rollback_error,
                 )
                 try:
-                    vector_store.delete_document(safe_filename)
-                    try:
-                        rag_service.refresh_retriever()
-                    except Exception as refresh_err:
-                        logger.warning(
-                            "Refresh failed during upload rollback. Evicting document | error=%s",
-                            refresh_err,
-                        )
-                        rag_service.evict_document(safe_filename)
-                except Exception as rollback_error:
-                    logger.error(
-                        "Rollback failed; invalidating retriever to prevent stale retrieval | filename=%s | error=%s",
-                        safe_filename,
-                        rollback_error,
-                    )
-                    try:
-                        rag_service.invalidate_retriever()
-                    except Exception as inv_err:
-                        logger.error("Failed to invalidate retriever: %s", inv_err)
+                    rag_service.invalidate_retriever()
+                except Exception as inv_err:
+                    logger.error("Failed to invalidate retriever: %s", inv_err)
             raise
 
     # --------------------------------------------------

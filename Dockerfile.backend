@@ -1,0 +1,55 @@
+# ==============================================================================
+# Enterprise RAG Platform - Backend Dockerfile
+# Runtime: Python 3.14 (Debian slim baseline)
+# ==============================================================================
+
+FROM python:3.14-slim AS runtime
+
+# Set environment variables
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    HF_HOME=/app/.cache/huggingface \
+    DATA_DIR=/app/data
+
+WORKDIR /app
+
+# Install system dependencies (curl for container healthcheck)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install PyTorch CPU-only first to avoid heavy CUDA packages
+RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# Install application dependencies from requirements.txt
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# Pre-cache SentenceTransformer and CrossEncoder model weights in image layer
+# This ensures zero runtime model download overhead and offline execution
+RUN python -c "from sentence_transformers import SentenceTransformer, CrossEncoder; \
+SentenceTransformer('all-MiniLM-L6-v2'); \
+CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')"
+
+# Copy application source code
+COPY app/ /app/app/
+
+# Create a non-root user and group, ensure ownership of workspace, cache, and data directories
+RUN groupadd -r raggroup && useradd -r -g raggroup -d /app -s /sbin/nologin raguser \
+    && mkdir -p /app/data /app/.cache/huggingface \
+    && chown -R raguser:raggroup /app
+
+# Switch to non-root user
+USER raguser
+
+# Expose FastAPI backend port
+EXPOSE 8000
+
+# Container healthcheck
+HEALTHCHECK --interval=20s --timeout=5s --start-period=30s --retries=3 \
+    CMD curl -f http://127.0.0.1:8000/health || exit 1
+
+# Start Uvicorn ASGI server bound to 0.0.0.0:8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
