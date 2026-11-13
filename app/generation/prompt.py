@@ -1,3 +1,24 @@
+import re
+
+_BOUNDARY_TAG_PATTERN = re.compile(
+    r"<\s*(/?\s*(?:user_question|context|critical_rules))\s*>",
+    re.IGNORECASE,
+)
+
+
+def sanitize_delimiters(text: str) -> str:
+    """
+    Sanitize XML boundary delimiters to prevent structural escaping
+    out of <user_question>, <context>, or <CRITICAL_RULES> blocks.
+
+    Note: Delimiter hardening helps prevent structural tag breakout, but does not
+    provide complete immunity against sophisticated semantic prompt injection.
+    """
+    if not text:
+        return text
+    return _BOUNDARY_TAG_PATTERN.sub(r"&lt;\1&gt;", text)
+
+
 def build_rag_prompt(
     question: str,
     retrieved_documents: list[str],
@@ -9,9 +30,11 @@ def build_rag_prompt(
     context_parts = []
     
     for idx, document in enumerate(retrieved_documents, start=1):
-        context_parts.append(f"[C{idx}]\nContent:\n{document}\n")
+        clean_doc = sanitize_delimiters(document)
+        context_parts.append(f"[C{idx}]\nContent:\n{clean_doc}\n")
         
     context = "\n".join(context_parts)
+    clean_question = sanitize_delimiters(question)
     
     prompt = f"""You are an enterprise document intelligence assistant. Your primary directive is to provide highly accurate, grounded answers based ONLY on the provided context.
 
@@ -27,7 +50,7 @@ def build_rag_prompt(
 </context>
 
 <user_question>
-{question}
+{clean_question}
 </user_question>
 
 Answer:

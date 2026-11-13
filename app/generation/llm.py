@@ -1,13 +1,17 @@
 import logging
 import os
 import time
+from pathlib import Path
 
 from google import genai
 from google.genai import errors
 from dotenv import load_dotenv
 
-load_dotenv()
+# Explicitly resolve .env from the project root
+ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
+load_dotenv(dotenv_path=ENV_PATH)
 
+DEFAULT_MODEL = "gemini-3.1-flash-lite"
 
 logger = logging.getLogger(__name__)
 
@@ -23,7 +27,7 @@ class GeminiLLM:
 
     def __init__(
         self,
-        model: str = "gemini-3.7-flash",
+        model: str | None = None,
         max_retries: int = 2,
     ):
 
@@ -35,7 +39,7 @@ class GeminiLLM:
             )
 
         self.client = genai.Client(api_key=api_key)
-        self.model = model
+        self.model = model or os.getenv("GEMINI_MODEL") or DEFAULT_MODEL
         self.max_retries = max_retries
 
     def generate(self, prompt: str) -> str:

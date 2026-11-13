@@ -20,9 +20,10 @@ class RAGService:
         self,
         similarity_threshold: float = 0.95,
         use_reranker: bool = False,
+        vector_store: ChromaVectorStore | None = None,
     ):
         self.embedder = Embedder()
-        self.vector_store = ChromaVectorStore()
+        self.vector_store = vector_store or ChromaVectorStore()
         self.hybrid_retriever = HybridRetriever(
             vector_store=self.vector_store,
             embedder=self.embedder
