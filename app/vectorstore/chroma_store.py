@@ -1,6 +1,9 @@
 from pathlib import Path
+from typing import Union
 
 import chromadb
+
+from app.config import PROJECT_ROOT, get_chroma_dir
 
 
 class ChromaVectorStore:
@@ -10,16 +13,25 @@ class ChromaVectorStore:
 
     def __init__(
         self,
-        persist_directory: str = "data/chroma",
+        persist_directory: Union[str, Path, None] = None,
         collection_name: str = "enterprise_documents",
     ):
-        Path(persist_directory).mkdir(
+        if persist_directory is not None:
+            p = Path(persist_directory)
+            target_dir = p if p.is_absolute() else (PROJECT_ROOT / p)
+            target_dir = target_dir.resolve()
+        else:
+            target_dir = get_chroma_dir()
+
+        target_dir.mkdir(
             parents=True,
             exist_ok=True,
         )
 
+        self.persist_directory = str(target_dir)
+
         self.client = chromadb.PersistentClient(
-            path=persist_directory
+            path=str(target_dir)
         )
 
         self.collection = self.client.get_or_create_collection(

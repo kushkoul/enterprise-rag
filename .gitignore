@@ -34,6 +34,8 @@ frontend/*.local
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
+scratch/
+backups/
 
 # IDE and OS files
 .vscode/

@@ -37,22 +37,25 @@ def extract_text_from_pdf(pdf_path: str) -> list[dict]:
             "The provided file is not a PDF."
         )
 
-    document = pymupdf.open(pdf_path)
+    try:
+        with path.open("rb") as f:
+            pdf_bytes = f.read()
+        document = pymupdf.open(stream=pdf_bytes, filetype="pdf")
+    except Exception as error:
+        raise ValueError(
+            f"Failed to parse PDF document: {error}"
+        ) from error
 
     pages = []
     total_text_length = 0
 
     try:
-
         for page_number, page in enumerate(
             document,
             start=1,
         ):
-
             text = page.get_text("text").strip()
-
             total_text_length += len(text)
-
             pages.append(
                 {
                     "page_number": page_number,
@@ -60,9 +63,11 @@ def extract_text_from_pdf(pdf_path: str) -> list[dict]:
                     "text": text,
                 }
             )
-
+    except Exception as error:
+        raise ValueError(
+            f"Failed to extract text from PDF document: {error}"
+        ) from error
     finally:
-
         document.close()
 
     # --------------------------------------------------

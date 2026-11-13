@@ -4,9 +4,10 @@ from app.ingestion.pdf_loader import extract_text_from_pdf
 from app.processing.chunker import chunk_documents
 from app.embeddings.embedder import Embedder
 from app.vectorstore.chroma_store import ChromaVectorStore
+from app.config import get_documents_dir
 
 
-DOCUMENTS_DIR = Path("data/documents")
+DOCUMENTS_DIR = get_documents_dir()
 
 
 def main():

@@ -1,0 +1,24 @@
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+.DS_Store
+Thumbs.db
+
+# Storage and data exclusions (do not bake database/documents into images)
+data/
+scratch/
+backups/
+disposable_*/
+
+# Frontend build artifacts and node_modules
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local

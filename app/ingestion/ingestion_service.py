@@ -25,10 +25,14 @@ class DocumentIngestionService:
     Vector database
     """
 
-    def __init__(self):
+    def __init__(self, vector_store: ChromaVectorStore | None = None):
 
         self.embedder = Embedder()
-        self.vector_store = ChromaVectorStore()
+        self.vector_store = (
+            vector_store
+            if vector_store is not None
+            else ChromaVectorStore()
+        )
 
     def ingest_pdf(self, pdf_path: str) -> dict:
 
