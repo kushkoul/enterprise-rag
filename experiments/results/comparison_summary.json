@@ -1,0 +1,4628 @@
+{
+  "Baseline (800 / 120)": {
+    "experiment_name": "Baseline (800 / 120)",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "performance": {
+      "chunks_generated": 34,
+      "ingestion_time_seconds": 1.241,
+      "embedding_time_seconds": 1.101,
+      "mean_retrieval_latency_ms": 22.94,
+      "mean_rerank_latency_ms": 574.95,
+      "mean_total_latency_ms": 597.89
+    },
+    "retrieval_metrics": {
+      "recall@3": 0.9708,
+      "recall@5": 0.9708,
+      "precision@5": 0.25,
+      "mrr": 0.9375,
+      "ndcg@5": 0.7365
+    },
+    "answer_metrics": {
+      "answer_correctness": 0.41,
+      "faithfulness": 0.7174,
+      "citation_correctness": 0.8333,
+      "completeness": 0.4343,
+      "refusal_accuracy": 1.0
+    },
+    "detailed_results": [
+      {
+        "id": "Q01",
+        "question": "How many days of sick leave are employees entitled to per year?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "mrr": 1.0,
+          "ndcg@5": 0.6934264036172708,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3333,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.3667,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 5",
+            "distance": 1.1137944459915161,
+            "page_number": 5
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.615564227104187,
+            "page_number": 2
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.6713190674781799,
+            "page_number": 3
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 31.73129999959201,
+          "reranking": 1197.2123999998985,
+          "total": 1228.948699999819
+        }
+      },
+      {
+        "id": "Q02",
+        "question": "What is the maximum consecutive duration allowed for sick leave without documentation?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1,
+          "faithfulness": 0.8,
+          "citation_correctness": 1.0,
+          "completeness": 0.11,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.4838520288467407,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 4",
+            "distance": 0.602847158908844,
+            "page_number": 4
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.28999999993175,
+          "reranking": 1021.6024999999718,
+          "total": 1041.8985999999677
+        }
+      },
+      {
+        "id": "Q03",
+        "question": "How many earned leave days can an employee in Pune carry forward?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.2857,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.3143,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.6376286745071411,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.8815228343009949,
+            "page_number": 2
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.07499999990614,
+          "reranking": 1070.6678000001375,
+          "total": 1090.7459000000017
+        }
+      },
+      {
+        "id": "Q04",
+        "question": "Can sick leave be encashed or carried forward to the next year?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.2222,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.2444,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 4",
+            "distance": 0.7790911197662354,
+            "page_number": 4
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 5",
+            "distance": 1.352234125137329,
+            "page_number": 5
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.7219462394714355,
+            "page_number": 3
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.69499999990876,
+          "reranking": 1102.7444999999716,
+          "total": 1124.4431999998596
+        }
+      },
+      {
+        "id": "Q05",
+        "question": "What happens to accumulated earned leave when an employee resigns?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 20.623499999601336,
+          "reranking": 1035.627199999908,
+          "total": 1056.256200000007
+        }
+      },
+      {
+        "id": "Q06",
+        "question": "What interface must internal backend microservices expose for synchronous communication?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.9,
+          "faithfulness": 0.7143,
+          "citation_correctness": 1.0,
+          "completeness": 0.99,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 0.8617534637451172
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: Architecture Guidelines",
+            "distance": 1.4735714197158813
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.513466715812683
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 30.015000000275904,
+          "reranking": 352.11119999985385,
+          "total": 382.13150000001406
+        }
+      },
+      {
+        "id": "Q07",
+        "question": "What is the maximum database connection pool size per pod?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 20.652599999721133,
+          "reranking": 320.7620999996834,
+          "total": 341.4195000000291
+        }
+      },
+      {
+        "id": "Q08",
+        "question": "What is the acknowledgement window for primary on-call engineers during critical outages?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.4286,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 0.724396824836731
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 2",
+            "distance": 1.1092994213104248
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 3",
+            "distance": 1.106124997138977
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.269500000267726,
+          "reranking": 332.53759999979593,
+          "total": 352.8118999997787
+        }
+      },
+      {
+        "id": "Q09",
+        "question": "According to the SLA matrix, what is the response time SLA and resolution target for Sev-1 Critical Outages?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.9,
+          "faithfulness": 0.5,
+          "citation_correctness": 1.0,
+          "completeness": 0.99,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 2",
+            "distance": 0.8940712213516235
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.8313385248184204
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: SLA Severity Matrix",
+            "distance": 0.9028185606002808
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 29.002199999922595,
+          "reranking": 371.7801999996482,
+          "total": 400.7864999998674
+        }
+      },
+      {
+        "id": "Q10",
+        "question": "Who is the primary escalator for Sev-2 Major Degradation incidents and what is the resolution target?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714574,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.6,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.9143332242965698
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 3",
+            "distance": 0.7167527675628662
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.397873878479004
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.145100000012462,
+          "reranking": 324.53209999994215,
+          "total": 345.68140000010317
+        }
+      },
+      {
+        "id": "Q11",
+        "question": "What is the response time SLA and primary escalator for Sev-3 Minor Defects?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714574,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.6,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.5065749883651733
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 4",
+            "distance": 0.8832446932792664
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.2328159809112549
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.51430000003529,
+          "reranking": 300.6344000000354,
+          "total": 322.15220000034606
+        }
+      },
+      {
+        "id": "Q12",
+        "question": "What percentage of traffic is routed to canary deployments during production rollout and for how long?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.4286,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Release Gate Policy, Para 1",
+            "distance": 0.9051227569580078
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 2",
+            "distance": 1.4473490715026855
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.4384814500808716
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 19.22469999999521,
+          "reranking": 305.8270999999877,
+          "total": 325.0559999996767
+        }
+      },
+      {
+        "id": "Q13",
+        "question": "What is the VPC CIDR block for the Primary Production Cluster in us-east-1?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1429,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.1571,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 0.664103090763092
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.4759917259216309
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 1-2",
+            "distance": 1.4442790746688843
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.978600000238657,
+          "reranking": 278.081899999961,
+          "total": 300.06719999983034
+        }
+      },
+      {
+        "id": "Q14",
+        "question": "How often must production API keys and database credentials be rotated?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 20.116700000016863,
+          "reranking": 320.50170000002254,
+          "total": 340.62249999988126
+        }
+      },
+      {
+        "id": "Q15",
+        "question": "What are the RPO and RTO targets defined for backup and disaster recovery?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3158,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.3474,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.7684491872787476
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 1.3782011270523071
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 1.390865683555603
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 19.915299999865965,
+          "reranking": 1053.784700000051,
+          "total": 1073.7048000000868
+        }
+      },
+      {
+        "id": "Q16",
+        "question": "At what threshold does the cluster CPU utilization alert trigger?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3,
+          "faithfulness": 0.5714,
+          "citation_correctness": 1.0,
+          "completeness": 0.33,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 22-26",
+            "distance": 0.3240632116794586
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 1.3211278915405273
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 1.265526294708252
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 25.36789999976463,
+          "reranking": 373.7820000001193,
+          "total": 399.1548999997576
+        }
+      },
+      {
+        "id": "Q17",
+        "question": "Where are daily PostgreSQL snapshots stored and for how long?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.125,
+          "faithfulness": 0.625,
+          "citation_correctness": 1.0,
+          "completeness": 0.1375,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.8578729629516602
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 1.6403465270996094
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.726036787033081
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.96849999998085,
+          "reranking": 298.7468000001172,
+          "total": 319.71930000008797
+        }
+      },
+      {
+        "id": "Q18",
+        "question": "What are the complete requirements for code deployment, including peer review rules and canary traffic rollout?",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.7895,
+          "faithfulness": 0.4286,
+          "citation_correctness": 1.0,
+          "completeness": 0.8684,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Release Gate Policy, Para 1",
+            "distance": 0.7418081760406494
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 2",
+            "distance": 1.5354360342025757
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: Architecture Guidelines",
+            "distance": 1.310957670211792
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.599400000264723,
+          "reranking": 278.61680000023625,
+          "total": 299.21939999985625
+        }
+      },
+      {
+        "id": "Q19",
+        "question": "Summarize the rules for both sick leave carry forward limits and earned leave carry forward limits in Pune and Hyderabad.",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 0.8,
+          "recall@5": 0.8,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 0.5531464700081438,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1429,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.1571,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.840467631816864,
+            "page_number": 3
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.676900000329624,
+          "reranking": 975.1307999999881,
+          "total": 996.8125999998847
+        }
+      },
+      {
+        "id": "Q20",
+        "question": "Summarize the security controls regarding SSH access and failed login rate limits.",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0556,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.0611,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 0.8855833411216736
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: Release Gate Policy",
+            "distance": 1.4190564155578613
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: Incident Escalation Policy",
+            "distance": 1.655574083328247
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 24.489599999924394,
+          "reranking": 334.8129000000881,
+          "total": 359.306899999865
+        }
+      },
+      {
+        "id": "Q21",
+        "question": "What is the primary on-call alert acknowledgement SLA in the Engineering Handbook, and what is the maximum consecutive sick leave allowed in the Leave Policy?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 0.33333333333333337,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3333,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.3667,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 1.023903250694275
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.8622093200683594,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.9144764542579651,
+            "page_number": 2
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 24.01849999978367,
+          "reranking": 360.38239999970756,
+          "total": 384.40470000023197
+        }
+      },
+      {
+        "id": "Q22",
+        "question": "What database connection pool limit is specified in the Engineering Handbook, and what is the PostgreSQL backup RPO target in the Infrastructure Audit?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 0.33333333333333337,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.6429,
+          "faithfulness": 0.5714,
+          "citation_correctness": 1.0,
+          "completeness": 0.7071,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 0.9262347221374512
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.968980073928833
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 1-2",
+            "distance": 1.126039981842041
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 22.505699999783246,
+          "reranking": 292.07450000012614,
+          "total": 314.5838000000367
+        }
+      },
+      {
+        "id": "Q23",
+        "question": "Compare the response time SLA for a Sev-1 incident in the Engineering Handbook with the cross-region replication latency ceiling in the Infrastructure Audit.",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 0.5,
+          "ndcg@5": 0.23114213453909027,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.25,
+          "faithfulness": 0.2,
+          "citation_correctness": 1.0,
+          "completeness": 0.275,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.0951589345932007
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 2",
+            "distance": 0.8054200410842896
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 1.0983010530471802
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 19.316900000376336,
+          "reranking": 286.7667000000438,
+          "total": 306.0875999999553
+        }
+      },
+      {
+        "id": "Q24",
+        "question": "What are the rules for credential rotation schedule in Infrastructure Audit and post-mortem drafting timeline in Engineering Handbook?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.20438239758848614,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 18.735099999958038,
+          "reranking": 263.7761999999384,
+          "total": 282.51659999978074
+        }
+      },
+      {
+        "id": "Q25",
+        "question": "What is the company budget allowance for home office ergonomic chairs?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 19.479099999898608,
+          "reranking": 911.7860000001201,
+          "total": 931.26889999985
+        }
+      },
+      {
+        "id": "Q26",
+        "question": "What is the policy for annual performance bonuses and stock grant vesting schedules?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 45.353500000146596,
+          "reranking": 903.8029000003007,
+          "total": 949.1600999999719
+        }
+      },
+      {
+        "id": "Q27",
+        "question": "What is the corporate pet policy for dogs in the engineering office?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 23.077700000158075,
+          "reranking": 971.1736999997811,
+          "total": 994.2544999998972
+        }
+      },
+      {
+        "id": "Q28",
+        "question": "What programming language is required for iOS mobile client development?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 19.195200000012846,
+          "reranking": 351.4119999999821,
+          "total": 370.61149999999543
+        }
+      },
+      {
+        "id": "Q29",
+        "question": "What is the discount rate for corporate travel flights and hotel bookings?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 20.94749999969281,
+          "reranking": 963.845400000082,
+          "total": 984.7964000000502
+        }
+      },
+      {
+        "id": "Q30",
+        "question": "What is the exact brand and model of firewall hardware deployed in the EU datacenter?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 24.141899999904126,
+          "reranking": 294.04080000040267,
+          "total": 318.1878999998844
+        }
+      }
+    ]
+  },
+  "Experiment A (500 / 100)": {
+    "experiment_name": "Experiment A (500 / 100)",
+    "chunk_size": 500,
+    "chunk_overlap": 100,
+    "performance": {
+      "chunks_generated": 42,
+      "ingestion_time_seconds": 1.04,
+      "embedding_time_seconds": 0.919,
+      "mean_retrieval_latency_ms": 25.45,
+      "mean_rerank_latency_ms": 487.38,
+      "mean_total_latency_ms": 512.84
+    },
+    "retrieval_metrics": {
+      "recall@3": 0.9708,
+      "recall@5": 0.9708,
+      "precision@5": 0.2417,
+      "mrr": 0.9167,
+      "ndcg@5": 0.733
+    },
+    "answer_metrics": {
+      "answer_correctness": 0.4205,
+      "faithfulness": 0.6164,
+      "citation_correctness": 0.875,
+      "completeness": 0.4458,
+      "refusal_accuracy": 1.0
+    },
+    "detailed_results": [
+      {
+        "id": "Q01",
+        "question": "How many days of sick leave are employees entitled to per year?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 0.5,
+          "ndcg@5": 0.43552453212757647,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1667,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.1833,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 5",
+            "distance": 1.016891360282898,
+            "page_number": 5
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.5323868989944458,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.5839629769325256,
+            "page_number": 2
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 51.94119999987379,
+          "reranking": 880.1834000000781,
+          "total": 932.1317999997518
+        }
+      },
+      {
+        "id": "Q02",
+        "question": "What is the maximum consecutive duration allowed for sick leave without documentation?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.2,
+          "faithfulness": 0.2,
+          "citation_correctness": 1.0,
+          "completeness": 0.22,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.3675978183746338,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 4",
+            "distance": 0.6234654188156128,
+            "page_number": 4
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 24.732899999889923,
+          "reranking": 1082.6170999998794,
+          "total": 1107.3581000000559
+        }
+      },
+      {
+        "id": "Q03",
+        "question": "How many earned leave days can an employee in Pune carry forward?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.2857,
+          "faithfulness": 0.1667,
+          "citation_correctness": 1.0,
+          "completeness": 0.3143,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.6691373586654663,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.9162445068359375,
+            "page_number": 2
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 22.901100000126462,
+          "reranking": 869.824399999743,
+          "total": 892.7299000001767
+        }
+      },
+      {
+        "id": "Q04",
+        "question": "Can sick leave be encashed or carried forward to the next year?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.2222,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.2444,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 4",
+            "distance": 0.91642165184021,
+            "page_number": 4
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 5",
+            "distance": 1.2853058576583862,
+            "page_number": 5
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 1.2084145545959473,
+            "page_number": 3
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 26.718200000232173,
+          "reranking": 1061.1330000001544,
+          "total": 1087.8563999999642
+        }
+      },
+      {
+        "id": "Q05",
+        "question": "What happens to accumulated earned leave when an employee resigns?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3,
+          "faithfulness": 0.4,
+          "citation_correctness": 1.0,
+          "completeness": 0.33,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.8718603253364563,
+            "page_number": 3
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 32.10349999972095,
+          "reranking": 798.2127000000219,
+          "total": 830.3209000000606
+        }
+      },
+      {
+        "id": "Q06",
+        "question": "What interface must internal backend microservices expose for synchronous communication?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.9,
+          "faithfulness": 0.7143,
+          "citation_correctness": 1.0,
+          "completeness": 0.99,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 0.8617534637451172
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: Architecture Guidelines",
+            "distance": 1.473571538925171
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.513466715812683
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 19.432399999914196,
+          "reranking": 585.8921999997619,
+          "total": 605.3327999998146
+        }
+      },
+      {
+        "id": "Q07",
+        "question": "What is the maximum database connection pool size per pod?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 28.449599999930797,
+          "reranking": 783.0362999998215,
+          "total": 811.4904000003662
+        }
+      },
+      {
+        "id": "Q08",
+        "question": "What is the acknowledgement window for primary on-call engineers during critical outages?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.4286,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 0.724396824836731
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 2",
+            "distance": 1.1092991828918457
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 3",
+            "distance": 1.1061251163482666
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.021799999743962,
+          "reranking": 209.86990000028527,
+          "total": 230.8978000000934
+        }
+      },
+      {
+        "id": "Q09",
+        "question": "According to the SLA matrix, what is the response time SLA and resolution target for Sev-1 Critical Outages?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.9,
+          "faithfulness": 0.5,
+          "citation_correctness": 1.0,
+          "completeness": 0.99,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 2",
+            "distance": 0.894071102142334
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.8313385844230652
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: SLA Severity Matrix",
+            "distance": 0.9028186798095703
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 17.225499999767635,
+          "reranking": 249.64429999999993,
+          "total": 266.8819999998959
+        }
+      },
+      {
+        "id": "Q10",
+        "question": "Who is the primary escalator for Sev-2 Major Degradation incidents and what is the resolution target?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714574,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.6,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.914332926273346
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 3",
+            "distance": 0.7167526483535767
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.397873878479004
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.557000000029802,
+          "reranking": 296.1712000001171,
+          "total": 317.73290000001
+        }
+      },
+      {
+        "id": "Q11",
+        "question": "What is the response time SLA and primary escalator for Sev-3 Minor Defects?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714574,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.5065749883651733
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 4",
+            "distance": 0.8832445740699768
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 3",
+            "distance": 0.969960629940033
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 30.193399999916437,
+          "reranking": 335.64560000013444,
+          "total": 365.8440999997765
+        }
+      },
+      {
+        "id": "Q12",
+        "question": "What percentage of traffic is routed to canary deployments during production rollout and for how long?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.4286,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Release Gate Policy, Para 1",
+            "distance": 0.9051227569580078
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 2",
+            "distance": 1.4473490715026855
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.4384814500808716
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.168799999941257,
+          "reranking": 279.6339999999873,
+          "total": 300.80679999991844
+        }
+      },
+      {
+        "id": "Q13",
+        "question": "What is the VPC CIDR block for the Primary Production Cluster in us-east-1?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1429,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.1571,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 0.664103090763092
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.4759917259216309
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 1-2",
+            "distance": 1.4442791938781738
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.677900000009686,
+          "reranking": 230.39430000017092,
+          "total": 251.07580000030794
+        }
+      },
+      {
+        "id": "Q14",
+        "question": "How often must production API keys and database credentials be rotated?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 19.329299999753857,
+          "reranking": 228.96899999977904,
+          "total": 248.30370000017865
+        }
+      },
+      {
+        "id": "Q15",
+        "question": "What are the RPO and RTO targets defined for backup and disaster recovery?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3158,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.3474,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.7684491872787476
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 1.3782011270523071
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 1.390865445137024
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 28.249800000139658,
+          "reranking": 558.0067999999301,
+          "total": 586.260300000049
+        }
+      },
+      {
+        "id": "Q16",
+        "question": "At what threshold does the cluster CPU utilization alert trigger?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3,
+          "faithfulness": 0.5714,
+          "citation_correctness": 1.0,
+          "completeness": 0.33,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 22-26",
+            "distance": 0.3240632116794586
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 1.3211278915405273
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 1.265526294708252
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.85110000007262,
+          "reranking": 184.68140000004496,
+          "total": 205.53679999966334
+        }
+      },
+      {
+        "id": "Q17",
+        "question": "Where are daily PostgreSQL snapshots stored and for how long?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.125,
+          "faithfulness": 0.625,
+          "citation_correctness": 1.0,
+          "completeness": 0.1375,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.8578729629516602
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 1.6403465270996094
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.726036787033081
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 38.18839999985357,
+          "reranking": 209.4849999998587,
+          "total": 247.6768000001357
+        }
+      },
+      {
+        "id": "Q18",
+        "question": "What are the complete requirements for code deployment, including peer review rules and canary traffic rollout?",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.7368,
+          "faithfulness": 0.4286,
+          "citation_correctness": 1.0,
+          "completeness": 0.8105,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Release Gate Policy, Para 1",
+            "distance": 0.7418081760406494
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: Architecture Guidelines",
+            "distance": 1.310957670211792
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.5097171068191528
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.051899999747548,
+          "reranking": 209.11720000003697,
+          "total": 230.1727000003666
+        }
+      },
+      {
+        "id": "Q19",
+        "question": "Summarize the rules for both sick leave carry forward limits and earned leave carry forward limits in Pune and Hyderabad.",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 0.8,
+          "recall@5": 0.8,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.3391602052736162,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.2143,
+          "faithfulness": 0.3333,
+          "citation_correctness": 1.0,
+          "completeness": 0.2357,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.7939909100532532,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 5",
+            "distance": 1.1417750120162964,
+            "page_number": 5
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.17580000028829,
+          "reranking": 765.2241000000686,
+          "total": 785.4038000000401
+        }
+      },
+      {
+        "id": "Q20",
+        "question": "Summarize the security controls regarding SSH access and failed login rate limits.",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0556,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.0611,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 0.8855833411216736
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: Release Gate Policy",
+            "distance": 1.4190565347671509
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 22-26",
+            "distance": 1.4881441593170166
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 19.716799999969226,
+          "reranking": 587.3444999997446,
+          "total": 607.0654999998624
+        }
+      },
+      {
+        "id": "Q21",
+        "question": "What is the primary on-call alert acknowledgement SLA in the Engineering Handbook, and what is the maximum consecutive sick leave allowed in the Leave Policy?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 0.33333333333333337,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3333,
+          "faithfulness": 0.625,
+          "citation_correctness": 1.0,
+          "completeness": 0.3667,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 1.023903250694275
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.9695335626602173,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.8250574469566345,
+            "page_number": 2
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 25.967600000058155,
+          "reranking": 312.3126999998931,
+          "total": 338.28489999996236
+        }
+      },
+      {
+        "id": "Q22",
+        "question": "What database connection pool limit is specified in the Engineering Handbook, and what is the PostgreSQL backup RPO target in the Infrastructure Audit?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 0.33333333333333337,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.6429,
+          "faithfulness": 0.5714,
+          "citation_correctness": 1.0,
+          "completeness": 0.7071,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 0.9262347221374512
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.968980073928833
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 1-2",
+            "distance": 1.1260398626327515
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 22.47170000009646,
+          "reranking": 327.34439999967435,
+          "total": 349.82010000021546
+        }
+      },
+      {
+        "id": "Q23",
+        "question": "Compare the response time SLA for a Sev-1 incident in the Engineering Handbook with the cross-region replication latency ceiling in the Infrastructure Audit.",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 0.5,
+          "ndcg@5": 0.23114213453909027,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.25,
+          "faithfulness": 0.2,
+          "citation_correctness": 1.0,
+          "completeness": 0.275,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.0951589345932007
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 2",
+            "distance": 0.8054201602935791
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 1.0983010530471802
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 23.81820000027801,
+          "reranking": 366.6370000000825,
+          "total": 390.45949999990626
+        }
+      },
+      {
+        "id": "Q24",
+        "question": "What are the rules for credential rotation schedule in Infrastructure Audit and post-mortem drafting timeline in Engineering Handbook?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.20438239758848614,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 23.59859999978653,
+          "reranking": 221.53179999986605,
+          "total": 245.13560000013968
+        }
+      },
+      {
+        "id": "Q25",
+        "question": "What is the company budget allowance for home office ergonomic chairs?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 22.811000000274362,
+          "reranking": 727.5303999999778,
+          "total": 750.3448999996181
+        }
+      },
+      {
+        "id": "Q26",
+        "question": "What is the policy for annual performance bonuses and stock grant vesting schedules?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 55.05640000001222,
+          "reranking": 496.16070000001855,
+          "total": 551.220899999862
+        }
+      },
+      {
+        "id": "Q27",
+        "question": "What is the corporate pet policy for dogs in the engineering office?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 21.63539999992281,
+          "reranking": 544.3225999997594,
+          "total": 565.9625000002961
+        }
+      },
+      {
+        "id": "Q28",
+        "question": "What programming language is required for iOS mobile client development?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 21.530600000005506,
+          "reranking": 232.3722999999518,
+          "total": 253.90729999980977
+        }
+      },
+      {
+        "id": "Q29",
+        "question": "What is the discount rate for corporate travel flights and hotel bookings?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 18.59280000007857,
+          "reranking": 723.1179000000338,
+          "total": 741.7145999997956
+        }
+      },
+      {
+        "id": "Q30",
+        "question": "What is the exact brand and model of firewall hardware deployed in the EU datacenter?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 22.359500000220578,
+          "reranking": 265.00510000005306,
+          "total": 287.3696999999993
+        }
+      }
+    ]
+  },
+  "Experiment B (1000 / 150)": {
+    "experiment_name": "Experiment B (1000 / 150)",
+    "chunk_size": 1000,
+    "chunk_overlap": 150,
+    "performance": {
+      "chunks_generated": 31,
+      "ingestion_time_seconds": 1.094,
+      "embedding_time_seconds": 0.978,
+      "mean_retrieval_latency_ms": 22.64,
+      "mean_rerank_latency_ms": 625.15,
+      "mean_total_latency_ms": 647.79
+    },
+    "retrieval_metrics": {
+      "recall@3": 0.9708,
+      "recall@5": 0.9708,
+      "precision@5": 0.2667,
+      "mrr": 0.9375,
+      "ndcg@5": 0.7712
+    },
+    "answer_metrics": {
+      "answer_correctness": 0.3949,
+      "faithfulness": 0.6573,
+      "citation_correctness": 0.8333,
+      "completeness": 0.4177,
+      "refusal_accuracy": 1.0
+    },
+    "detailed_results": [
+      {
+        "id": "Q01",
+        "question": "How many days of sick leave are employees entitled to per year?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "mrr": 1.0,
+          "ndcg@5": 0.6399069297160626,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1667,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.1833,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 5",
+            "distance": 1.0885593891143799,
+            "page_number": 5
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.5316349864006042,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.5242246389389038,
+            "page_number": 2
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 29.655499999989843,
+          "reranking": 1091.0319999998137,
+          "total": 1120.6929999998465
+        }
+      },
+      {
+        "id": "Q02",
+        "question": "What is the maximum consecutive duration allowed for sick leave without documentation?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 1.5,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1,
+          "faithfulness": 0.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.11,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.35291802883148193,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 4",
+            "distance": 0.5520144701004028,
+            "page_number": 4
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 30.421599999954196,
+          "reranking": 1136.3813999996637,
+          "total": 1166.806700000052
+        }
+      },
+      {
+        "id": "Q03",
+        "question": "How many earned leave days can an employee in Pune carry forward?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1429,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.1571,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.6763968467712402,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 5",
+            "distance": 0.9774263501167297,
+            "page_number": 5
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 26.557400000001508,
+          "reranking": 1130.3724000003967,
+          "total": 1156.9334000000708
+        }
+      },
+      {
+        "id": "Q04",
+        "question": "Can sick leave be encashed or carried forward to the next year?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.2222,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.2444,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 4",
+            "distance": 0.7827815413475037,
+            "page_number": 4
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 5",
+            "distance": 1.3259308338165283,
+            "page_number": 5
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 1.3317705392837524,
+            "page_number": 3
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 19.736100000045553,
+          "reranking": 959.8312999996779,
+          "total": 979.5723000001999
+        }
+      },
+      {
+        "id": "Q05",
+        "question": "What happens to accumulated earned leave when an employee resigns?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 22.941400000036083,
+          "reranking": 1049.8238999998648,
+          "total": 1072.7692999998908
+        }
+      },
+      {
+        "id": "Q06",
+        "question": "What interface must internal backend microservices expose for synchronous communication?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.9,
+          "faithfulness": 0.5,
+          "citation_correctness": 1.0,
+          "completeness": 0.99,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 0.8617534637451172
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.513466715812683
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 2",
+            "distance": 1.4343873262405396
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.324300000083895,
+          "reranking": 423.70560000017576,
+          "total": 444.0340000001015
+        }
+      },
+      {
+        "id": "Q07",
+        "question": "What is the maximum database connection pool size per pod?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 22.57950000011988,
+          "reranking": 324.53199999963545,
+          "total": 347.11609999976645
+        }
+      },
+      {
+        "id": "Q08",
+        "question": "What is the acknowledgement window for primary on-call engineers during critical outages?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.4286,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 0.724396824836731
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 2",
+            "distance": 1.1092994213104248
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 3",
+            "distance": 1.106124997138977
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.0420999999551,
+          "reranking": 357.88030000003346,
+          "total": 377.9271999997036
+        }
+      },
+      {
+        "id": "Q09",
+        "question": "According to the SLA matrix, what is the response time SLA and resolution target for Sev-1 Critical Outages?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.9,
+          "faithfulness": 0.5,
+          "citation_correctness": 1.0,
+          "completeness": 0.99,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 2",
+            "distance": 0.8940712213516235
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.8313385248184204
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: SLA Severity Matrix",
+            "distance": 0.9028186202049255
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.70980000007694,
+          "reranking": 331.2903999999435,
+          "total": 352.0038999999997
+        }
+      },
+      {
+        "id": "Q10",
+        "question": "Who is the primary escalator for Sev-2 Major Degradation incidents and what is the resolution target?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714574,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.6,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.9143332242965698
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 3",
+            "distance": 0.7167527675628662
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.397873878479004
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 18.346700000165583,
+          "reranking": 377.39090000013675,
+          "total": 395.7425999997213
+        }
+      },
+      {
+        "id": "Q11",
+        "question": "What is the response time SLA and primary escalator for Sev-3 Minor Defects?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714574,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.6,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.5065749883651733
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 4",
+            "distance": 0.8832446932792664
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.2328159809112549
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 24.203899999974965,
+          "reranking": 352.1012999999584,
+          "total": 376.30930000023
+        }
+      },
+      {
+        "id": "Q12",
+        "question": "What percentage of traffic is routed to canary deployments during production rollout and for how long?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.4286,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Release Gate Policy, Para 1",
+            "distance": 0.9051227569580078
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 2",
+            "distance": 1.4473490715026855
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.4384814500808716
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 18.48680000011882,
+          "reranking": 377.6906000002782,
+          "total": 396.18200000040815
+        }
+      },
+      {
+        "id": "Q13",
+        "question": "What is the VPC CIDR block for the Primary Production Cluster in us-east-1?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1429,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.1571,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 0.664103090763092
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.4759917259216309
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 1-2",
+            "distance": 1.4442790746688843
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 59.57890000036059,
+          "reranking": 375.0588000002608,
+          "total": 434.64220000032583
+        }
+      },
+      {
+        "id": "Q14",
+        "question": "How often must production API keys and database credentials be rotated?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 17.713199999889184,
+          "reranking": 356.5573000000768,
+          "total": 374.27379999962795
+        }
+      },
+      {
+        "id": "Q15",
+        "question": "What are the RPO and RTO targets defined for backup and disaster recovery?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3158,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.3474,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.7684491872787476
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 1.3782011270523071
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 1.390865683555603
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 17.507499999737774,
+          "reranking": 384.91979999980686,
+          "total": 402.4343000000954
+        }
+      },
+      {
+        "id": "Q16",
+        "question": "At what threshold does the cluster CPU utilization alert trigger?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3,
+          "faithfulness": 0.5714,
+          "citation_correctness": 1.0,
+          "completeness": 0.33,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 22-26",
+            "distance": 0.3240632116794586
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 1.3211278915405273
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 1.265526294708252
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 18.023600000105944,
+          "reranking": 369.62080000012065,
+          "total": 387.64949999995224
+        }
+      },
+      {
+        "id": "Q17",
+        "question": "Where are daily PostgreSQL snapshots stored and for how long?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.125,
+          "faithfulness": 0.625,
+          "citation_correctness": 1.0,
+          "completeness": 0.1375,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.8578729629516602
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 1.6403465270996094
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.726036787033081
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.095299999866256,
+          "reranking": 356.3984000002165,
+          "total": 376.50040000016816
+        }
+      },
+      {
+        "id": "Q18",
+        "question": "What are the complete requirements for code deployment, including peer review rules and canary traffic rollout?",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.7368,
+          "faithfulness": 0.4286,
+          "citation_correctness": 1.0,
+          "completeness": 0.8105,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Release Gate Policy, Para 1",
+            "distance": 0.7418081760406494
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: Architecture Guidelines",
+            "distance": 1.310957670211792
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.5097171068191528
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 16.992299999856186,
+          "reranking": 341.8992000001708,
+          "total": 358.89510000015434
+        }
+      },
+      {
+        "id": "Q19",
+        "question": "Summarize the rules for both sick leave carry forward limits and earned leave carry forward limits in Pune and Hyderabad.",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 0.8,
+          "recall@5": 0.8,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 0.5531464700081438,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1429,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.1571,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.8178198337554932,
+            "page_number": 3
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 28.116100000261213,
+          "reranking": 961.1947999997028,
+          "total": 989.3138999996154
+        }
+      },
+      {
+        "id": "Q20",
+        "question": "Summarize the security controls regarding SSH access and failed login rate limits.",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0556,
+          "faithfulness": 0.5,
+          "citation_correctness": 1.0,
+          "completeness": 0.0611,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 0.8855833411216736
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: Release Gate Policy",
+            "distance": 1.4190565347671509
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 1",
+            "distance": 1.5958446264266968,
+            "page_number": 1
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 19.32829999987007,
+          "reranking": 987.0781999998144,
+          "total": 1006.4104000002771
+        }
+      },
+      {
+        "id": "Q21",
+        "question": "What is the primary on-call alert acknowledgement SLA in the Engineering Handbook, and what is the maximum consecutive sick leave allowed in the Leave Policy?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 0.33333333333333337,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3333,
+          "faithfulness": 0.5714,
+          "citation_correctness": 1.0,
+          "completeness": 0.3667,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 1.023903250694275
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.9733811616897583,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.8986178040504456,
+            "page_number": 2
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.121400000083668,
+          "reranking": 983.8764999999512,
+          "total": 1005.0028000000566
+        }
+      },
+      {
+        "id": "Q22",
+        "question": "What database connection pool limit is specified in the Engineering Handbook, and what is the PostgreSQL backup RPO target in the Infrastructure Audit?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 0.33333333333333337,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.6429,
+          "faithfulness": 0.5714,
+          "citation_correctness": 1.0,
+          "completeness": 0.7071,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 0.9262347221374512
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.968980073928833
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 1-2",
+            "distance": 1.126039981842041
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 23.536199999853125,
+          "reranking": 350.31819999994696,
+          "total": 373.8604000000123
+        }
+      },
+      {
+        "id": "Q23",
+        "question": "Compare the response time SLA for a Sev-1 incident in the Engineering Handbook with the cross-region replication latency ceiling in the Infrastructure Audit.",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 0.5,
+          "ndcg@5": 0.23114213453909027,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.25,
+          "faithfulness": 0.2,
+          "citation_correctness": 1.0,
+          "completeness": 0.275,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.0951589345932007
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 2",
+            "distance": 0.8054200410842896
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 1.0983010530471802
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.65309999963938,
+          "reranking": 348.7635000001319,
+          "total": 370.42109999993045
+        }
+      },
+      {
+        "id": "Q24",
+        "question": "What are the rules for credential rotation schedule in Infrastructure Audit and post-mortem drafting timeline in Engineering Handbook?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.20438239758848614,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 22.171800000251096,
+          "reranking": 356.774200000018,
+          "total": 378.95019999996293
+        }
+      },
+      {
+        "id": "Q25",
+        "question": "What is the company budget allowance for home office ergonomic chairs?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 17.961300000024494,
+          "reranking": 1001.1617999998634,
+          "total": 1019.1275000001951
+        }
+      },
+      {
+        "id": "Q26",
+        "question": "What is the policy for annual performance bonuses and stock grant vesting schedules?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 20.439299999907234,
+          "reranking": 968.2625000000371,
+          "total": 988.7062999996488
+        }
+      },
+      {
+        "id": "Q27",
+        "question": "What is the corporate pet policy for dogs in the engineering office?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 25.15799999991941,
+          "reranking": 989.2629000000852,
+          "total": 1014.4245999999839
+        }
+      },
+      {
+        "id": "Q28",
+        "question": "What programming language is required for iOS mobile client development?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 16.655700000228535,
+          "reranking": 367.5924999997733,
+          "total": 384.25139999981184
+        }
+      },
+      {
+        "id": "Q29",
+        "question": "What is the discount rate for corporate travel flights and hotel bookings?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 19.715700000233483,
+          "reranking": 344.58239999958096,
+          "total": 364.30139999993116
+        }
+      },
+      {
+        "id": "Q30",
+        "question": "What is the exact brand and model of firewall hardware deployed in the EU datacenter?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 19.29820000032123,
+          "reranking": 999.1911000001892,
+          "total": 1018.4927999998763
+        }
+      }
+    ]
+  },
+  "Experiment C (1200 / 200)": {
+    "experiment_name": "Experiment C (1200 / 200)",
+    "chunk_size": 1200,
+    "chunk_overlap": 200,
+    "performance": {
+      "chunks_generated": 30,
+      "ingestion_time_seconds": 0.966,
+      "embedding_time_seconds": 0.867,
+      "mean_retrieval_latency_ms": 23.13,
+      "mean_rerank_latency_ms": 712.97,
+      "mean_total_latency_ms": 736.1
+    },
+    "retrieval_metrics": {
+      "recall@3": 0.95,
+      "recall@5": 0.95,
+      "precision@5": 0.2333,
+      "mrr": 0.8958,
+      "ndcg@5": 0.6926
+    },
+    "answer_metrics": {
+      "answer_correctness": 0.3934,
+      "faithfulness": 0.698,
+      "citation_correctness": 0.7917,
+      "completeness": 0.416,
+      "refusal_accuracy": 1.0
+    },
+    "detailed_results": [
+      {
+        "id": "Q01",
+        "question": "How many days of sick leave are employees entitled to per year?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.6,
+          "mrr": 1.0,
+          "ndcg@5": 0.6934264036172708,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1667,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.1833,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 5",
+            "distance": 1.0885593891143799,
+            "page_number": 5
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.5918872952461243,
+            "page_number": 2
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 4",
+            "distance": 0.7506920099258423,
+            "page_number": 4
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 29.656299999714975,
+          "reranking": 1023.2438999996702,
+          "total": 1052.904799999851
+        }
+      },
+      {
+        "id": "Q02",
+        "question": "What is the maximum consecutive duration allowed for sick leave without documentation?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714574,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1,
+          "faithfulness": 0.3333,
+          "citation_correctness": 1.0,
+          "completeness": 0.11,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 4",
+            "distance": 0.523147463798523,
+            "page_number": 4
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.5293779373168945,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.7421678304672241,
+            "page_number": 2
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.624300000235962,
+          "reranking": 1111.9102000002385,
+          "total": 1132.538100000147
+        }
+      },
+      {
+        "id": "Q03",
+        "question": "How many earned leave days can an employee in Pune carry forward?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.2857,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.3143,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.6470357179641724,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 5",
+            "distance": 0.9774263501167297,
+            "page_number": 5
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.8694058060646057,
+            "page_number": 2
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 17.4115000004349,
+          "reranking": 958.5413999998309,
+          "total": 975.956799999949
+        }
+      },
+      {
+        "id": "Q04",
+        "question": "Can sick leave be encashed or carried forward to the next year?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.2222,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 0.2444,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 4",
+            "distance": 0.8928936719894409,
+            "page_number": 4
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 1.2983609437942505,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 5",
+            "distance": 1.3259308338165283,
+            "page_number": 5
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 18.66669999981241,
+          "reranking": 1090.3260000000046,
+          "total": 1108.9963999997963
+        }
+      },
+      {
+        "id": "Q05",
+        "question": "What happens to accumulated earned leave when an employee resigns?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714574,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 25.0237999998717,
+          "reranking": 1052.7105999999549,
+          "total": 1077.7408999997533
+        }
+      },
+      {
+        "id": "Q06",
+        "question": "What interface must internal backend microservices expose for synchronous communication?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.9,
+          "faithfulness": 0.5,
+          "citation_correctness": 1.0,
+          "completeness": 0.99,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 0.8617534637451172
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.513466715812683
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 2",
+            "distance": 1.4343873262405396
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 24.498899999798596,
+          "reranking": 529.5252000000801,
+          "total": 554.0280000000166
+        }
+      },
+      {
+        "id": "Q07",
+        "question": "What is the maximum database connection pool size per pod?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 21.75149999993664,
+          "reranking": 464.61989999988873,
+          "total": 486.3752999999633
+        }
+      },
+      {
+        "id": "Q08",
+        "question": "What is the acknowledgement window for primary on-call engineers during critical outages?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.4286,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 0.724396824836731
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 2",
+            "distance": 1.1092994213104248
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 3",
+            "distance": 1.106124997138977
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 18.416200000046956,
+          "reranking": 426.15999999998166,
+          "total": 444.57969999984925
+        }
+      },
+      {
+        "id": "Q09",
+        "question": "According to the SLA matrix, what is the response time SLA and resolution target for Sev-1 Critical Outages?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.9,
+          "faithfulness": 0.5,
+          "citation_correctness": 1.0,
+          "completeness": 0.99,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 2",
+            "distance": 0.8940712213516235
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.8313385248184204
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Heading: SLA Severity Matrix",
+            "distance": 0.9028186202049255
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 18.725999999787746,
+          "reranking": 466.58949999982724,
+          "total": 485.3187999997317
+        }
+      },
+      {
+        "id": "Q10",
+        "question": "Who is the primary escalator for Sev-2 Major Degradation incidents and what is the resolution target?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714574,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.6,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.9143332242965698
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 3",
+            "distance": 0.7167527675628662
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.397873878479004
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.71760000035283,
+          "reranking": 478.5988999997244,
+          "total": 499.3216000002576
+        }
+      },
+      {
+        "id": "Q11",
+        "question": "What is the response time SLA and primary escalator for Sev-3 Minor Defects?",
+        "category": "structured_table",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714574,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.6,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 1",
+            "distance": 0.5065749883651733
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: SLA Severity Matrix, Table 1, Row 4",
+            "distance": 0.8832446932792664
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.2328159809112549
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 22.414600000047358,
+          "reranking": 522.9944000002433,
+          "total": 545.4131999999845
+        }
+      },
+      {
+        "id": "Q12",
+        "question": "What percentage of traffic is routed to canary deployments during production rollout and for how long?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 0.4286,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Release Gate Policy, Para 1",
+            "distance": 0.9051227569580078
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 2",
+            "distance": 1.4473490715026855
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.4384814500808716
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 18.70469999994384,
+          "reranking": 481.3640000002124,
+          "total": 500.07300000015675
+        }
+      },
+      {
+        "id": "Q13",
+        "question": "What is the VPC CIDR block for the Primary Production Cluster in us-east-1?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.1429,
+          "faithfulness": 0.75,
+          "citation_correctness": 1.0,
+          "completeness": 0.1571,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 0.664103090763092
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 1.4759917259216309
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 1-2",
+            "distance": 1.4442790746688843
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 23.48840000013297,
+          "reranking": 509.3652000000475,
+          "total": 532.8574999998636
+        }
+      },
+      {
+        "id": "Q14",
+        "question": "How often must production API keys and database credentials be rotated?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 20.45189999989816,
+          "reranking": 504.54820000004474,
+          "total": 525.0034999999116
+        }
+      },
+      {
+        "id": "Q15",
+        "question": "What are the RPO and RTO targets defined for backup and disaster recovery?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3158,
+          "faithfulness": 0.6,
+          "citation_correctness": 1.0,
+          "completeness": 0.3474,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.7684491872787476
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 1.3782011270523071
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.792814016342163
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 26.22750000000451,
+          "reranking": 444.9303000001237,
+          "total": 471.16300000016054
+        }
+      },
+      {
+        "id": "Q16",
+        "question": "At what threshold does the cluster CPU utilization alert trigger?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3,
+          "faithfulness": 0.5714,
+          "citation_correctness": 1.0,
+          "completeness": 0.33,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 22-26",
+            "distance": 0.3240632116794586
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 1.3211278915405273
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 4-8",
+            "distance": 1.265526294708252
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 21.587400000044,
+          "reranking": 478.74430000001666,
+          "total": 500.3361000003679
+        }
+      },
+      {
+        "id": "Q17",
+        "question": "Where are daily PostgreSQL snapshots stored and for how long?",
+        "category": "single_doc_fact",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.125,
+          "faithfulness": 0.625,
+          "citation_correctness": 1.0,
+          "completeness": 0.1375,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.8578729629516602
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 1.6403465270996094
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.726036787033081
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 22.43240000007063,
+          "reranking": 532.5818000001163,
+          "total": 555.018999999902
+        }
+      },
+      {
+        "id": "Q18",
+        "question": "What are the complete requirements for code deployment, including peer review rules and canary traffic rollout?",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.7368,
+          "faithfulness": 0.4444,
+          "citation_correctness": 1.0,
+          "completeness": 0.8105,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Release Gate Policy, Para 1",
+            "distance": 0.7418081760406494
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 1",
+            "distance": 1.9431285858154297,
+            "page_number": 1
+          },
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 2",
+            "distance": 1.5097171068191528
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 22.78599999999642,
+          "reranking": 960.0685999998859,
+          "total": 982.8588999998829
+        }
+      },
+      {
+        "id": "Q19",
+        "question": "Summarize the rules for both sick leave carry forward limits and earned leave carry forward limits in Pune and Hyderabad.",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 0.8,
+          "recall@5": 0.8,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.3391602052736162,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.2143,
+          "faithfulness": 0.8,
+          "citation_correctness": 1.0,
+          "completeness": 0.2357,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.815643846988678,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 1.03208589553833,
+            "page_number": 2
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 19.18149999983143,
+          "reranking": 981.9041999999172,
+          "total": 1001.0896000003413
+        }
+      },
+      {
+        "id": "Q20",
+        "question": "Summarize the security controls regarding SSH access and failed login rate limits.",
+        "category": "multi_passage",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0556,
+          "faithfulness": 0.5,
+          "citation_correctness": 1.0,
+          "completeness": 0.0611,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 10-14",
+            "distance": 0.8855833411216736
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 1",
+            "distance": 1.7398006916046143,
+            "page_number": 1
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 1.7045953273773193
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 22.766799999772047,
+          "reranking": 964.3399999999929,
+          "total": 987.1104999997442
+        }
+      },
+      {
+        "id": "Q21",
+        "question": "What is the primary on-call alert acknowledgement SLA in the Engineering Handbook, and what is the maximum consecutive sick leave allowed in the Leave Policy?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 0.33333333333333337,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.3333,
+          "faithfulness": 0.5,
+          "citation_correctness": 1.0,
+          "completeness": 0.3667,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Incident Escalation Policy, Para 1",
+            "distance": 1.023903250694275
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 3",
+            "distance": 0.9440168142318726,
+            "page_number": 3
+          },
+          {
+            "source": "Leanworx-Leave-Policy-09042026.pdf",
+            "location": "Page 2",
+            "distance": 0.8740575313568115,
+            "page_number": 2
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 26.92060000026686,
+          "reranking": 936.9200000001001,
+          "total": 963.84530000023
+        }
+      },
+      {
+        "id": "Q22",
+        "question": "What database connection pool limit is specified in the Engineering Handbook, and what is the PostgreSQL backup RPO target in the Infrastructure Audit?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "mrr": 1.0,
+          "ndcg@5": 0.33333333333333337,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.6429,
+          "faithfulness": 0.5714,
+          "citation_correctness": 1.0,
+          "completeness": 0.7071,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [
+          {
+            "source": "engineering_handbook.docx",
+            "location": "Section: Architecture Guidelines, Para 1",
+            "distance": 0.9262347221374512
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 16-20",
+            "distance": 0.968980073928833
+          },
+          {
+            "source": "infrastructure_audit.txt",
+            "location": "Lines 1-2",
+            "distance": 1.126039981842041
+          }
+        ],
+        "latencies_ms": {
+          "retrieval": 20.96110000002227,
+          "reranking": 458.7522000001627,
+          "total": 479.7180999999
+        }
+      },
+      {
+        "id": "Q23",
+        "question": "Compare the response time SLA for a Sev-1 incident in the Engineering Handbook with the cross-region replication latency ceiling in the Infrastructure Audit.",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "mrr": 0.5,
+          "ndcg@5": 0.1289509357448472,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 21.412600000076054,
+          "reranking": 443.28740000037214,
+          "total": 464.7037999998247
+        }
+      },
+      {
+        "id": "Q24",
+        "question": "What are the rules for credential rotation schedule in Infrastructure Audit and post-mortem drafting timeline in Engineering Handbook?",
+        "category": "multi_doc_evidence",
+        "answerable": true,
+        "retrieval_metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "ndcg@5": 0.20438239758848614,
+          "is_unanswerable": false
+        },
+        "answer_metrics": {
+          "answer_correctness": 0.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 0.0,
+          "completeness": 0.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 29.50330000021495,
+          "reranking": 460.3827999999339,
+          "total": 489.8905999998533
+        }
+      },
+      {
+        "id": "Q25",
+        "question": "What is the company budget allowance for home office ergonomic chairs?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 53.00669999996899,
+          "reranking": 945.9219999998822,
+          "total": 998.9326999998411
+        }
+      },
+      {
+        "id": "Q26",
+        "question": "What is the policy for annual performance bonuses and stock grant vesting schedules?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 19.04080000031172,
+          "reranking": 991.3621999999123,
+          "total": 1010.4065999998966
+        }
+      },
+      {
+        "id": "Q27",
+        "question": "What is the corporate pet policy for dogs in the engineering office?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 19.810899999811227,
+          "reranking": 1133.1661999997777,
+          "total": 1152.980800000023
+        }
+      },
+      {
+        "id": "Q28",
+        "question": "What programming language is required for iOS mobile client development?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 20.700699999906647,
+          "reranking": 508.91219999994064,
+          "total": 529.6178000003238
+        }
+      },
+      {
+        "id": "Q29",
+        "question": "What is the discount rate for corporate travel flights and hotel bookings?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 25.16719999994166,
+          "reranking": 501.3181999997869,
+          "total": 526.4907999999195
+        }
+      },
+      {
+        "id": "Q30",
+        "question": "What is the exact brand and model of firewall hardware deployed in the EU datacenter?",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieval_metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "is_unanswerable": true
+        },
+        "answer_metrics": {
+          "answer_correctness": 1.0,
+          "faithfulness": 1.0,
+          "citation_correctness": 1.0,
+          "completeness": 1.0,
+          "refusal_accuracy": 1.0
+        },
+        "sources": [],
+        "latencies_ms": {
+          "retrieval": 21.794699999645673,
+          "reranking": 1025.9855999997853,
+          "total": 1047.7848999998969
+        }
+      }
+    ]
+  }
+}

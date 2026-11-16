@@ -1,0 +1,233 @@
+{
+  "name": "Enterprise System Health Monitoring",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "e382c918-7589-b39f-fe65-15b294231818",
+      "name": "Schedule Trigger (15m)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "http://backend:8000/health",
+        "options": {
+          "timeout": 5000,
+          "redirect": {
+            "redirect": {
+              "maxRedirects": 2
+            }
+          }
+        }
+      },
+      "id": "f493da29-869a-c4a0-0f76-26c3a5342929",
+      "name": "Check Backend Health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-health-ok",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "healthy",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a504eb3a-97ab-d5b1-1087-37d4b6453a3a",
+      "name": "Evaluate Health Response",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\n\nreturn [{\n  json: {\n    check_timestamp: new Date().toISOString(),\n    health_status: 'HEALTHY',\n    service: 'enterprise-rag-backend',\n    backend_status: res.status || 'unknown',\n    detail: res\n  }\n}];"
+      },
+      "id": "b615fc4b-a8bc-e6c2-2198-48e5c7564b4b",
+      "name": "Format Health Audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-health-ok",
+              "name": "monitor_state",
+              "value": "SYSTEM_OPERATIONAL",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c7260d5c-b9cd-f7d3-32a9-59f6d8675c5c",
+      "name": "Record Healthy State",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1160,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first() ? $input.first().json : {};\n\nreturn [{\n  json: {\n    alert_type: 'SYSTEM_OUTAGE',\n    severity: 'CRITICAL',\n    service: 'enterprise-rag-backend',\n    timestamp: new Date().toISOString(),\n    response_payload: res,\n    message: 'Backend health check failed or returned degraded status.'\n  }\n}];"
+      },
+      "id": "d8371e6d-ca0e-08e4-43ba-6a07e9786d6d",
+      "name": "Format Health Failure Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-outage-state",
+              "name": "monitor_state",
+              "value": "OUTAGE_DETECTED",
+              "type": "string"
+            },
+            {
+              "id": "set-alert-action",
+              "name": "alert_action",
+              "value": "DISPATCH_ON_CALL_NOTIFICATION",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e9482f7e-db1f-19f5-54cb-7b18fa897e7e",
+      "name": "Flag System Outage",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1160,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger (15m)": {
+      "main": [
+        [
+          {
+            "node": "Check Backend Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Backend Health": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Health Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Health Response": {
+      "main": [
+        [
+          {
+            "node": "Format Health Audit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Health Failure Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Health Audit": {
+      "main": [
+        [
+          {
+            "node": "Record Healthy State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Health Failure Alert": {
+      "main": [
+        [
+          {
+            "node": "Flag System Outage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "enterprise-rag"
+    },
+    {
+      "name": "health-monitoring"
+    }
+  ]
+}

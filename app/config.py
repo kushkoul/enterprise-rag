@@ -56,6 +56,33 @@ def get_document_registry_path() -> Path:
     return reg_path
 
 
+def get_users_store_path() -> Path:
+    """
+    Returns the users and tenant store JSON file path inside DATA_DIR.
+    Ensures parent directory exists.
+    """
+    users_path = get_data_dir() / "users.json"
+    users_path.parent.mkdir(parents=True, exist_ok=True)
+    return users_path
+
+
+def get_jwt_secret_key() -> str:
+    """
+    Returns the JWT secret key for signing tokens.
+    """
+    return os.getenv("JWT_SECRET_KEY", "insecure-enterprise-rag-secret-key-change-in-production").strip()
+
+
+def get_bootstrap_admin_credentials() -> tuple[str, str, str]:
+    """
+    Returns (email, password, tenant) for bootstrapping admin from environment.
+    """
+    email = os.getenv("INITIAL_ADMIN_EMAIL", "").strip()
+    password = os.getenv("INITIAL_ADMIN_PASSWORD", "").strip()
+    tenant = os.getenv("INITIAL_ADMIN_TENANT", "default").strip() or "default"
+    return email, password, tenant
+
+
 DEFAULT_CORS_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
@@ -89,3 +116,54 @@ def get_cors_origins(allow_credentials: bool = True) -> list[str]:
         )
 
     return origins
+
+
+def get_tesseract_cmd() -> str | None:
+    """
+    Returns the path to the Tesseract executable if configured or found.
+    Checks TESSERACT_CMD environment variable first, then common Windows installation paths.
+    """
+    cmd = os.getenv("TESSERACT_CMD", "").strip()
+    if cmd:
+        return cmd
+    if os.name == "nt":
+        local_app = os.getenv("LOCALAPPDATA", "")
+        candidates = [
+            Path(local_app) / "Programs" / "Tesseract-OCR" / "tesseract.exe" if local_app else None,
+            Path("C:/Program Files/Tesseract-OCR/tesseract.exe"),
+            Path("C:/Program Files (x86)/Tesseract-OCR/tesseract.exe"),
+        ]
+        for candidate in candidates:
+            if candidate and candidate.exists():
+                return str(candidate)
+    return None
+
+
+def get_ocr_dpi() -> int:
+    """Returns the rendering DPI for OCR rasterization (defaults to 200)."""
+    raw = os.getenv("OCR_DPI", "200").strip()
+    try:
+        val = int(raw)
+        return val if 72 <= val <= 600 else 200
+    except ValueError:
+        return 200
+
+
+def get_ocr_language() -> str:
+    """Returns the default OCR language code (defaults to 'eng')."""
+    return os.getenv("OCR_LANGUAGE", "eng").strip() or "eng"
+
+
+def get_n8n_webhook_url() -> str:
+    """Returns the configured n8n document lifecycle webhook URL."""
+    return os.getenv("N8N_WEBHOOK_URL", "").strip()
+
+
+def get_n8n_webhook_secret() -> str:
+    """Returns the shared integration secret for n8n Header Auth."""
+    return os.getenv("N8N_WEBHOOK_SECRET", "").strip()
+
+
+def get_n8n_encryption_key() -> str:
+    """Returns the encryption key for n8n credentials storage."""
+    return os.getenv("N8N_ENCRYPTION_KEY", "").strip()

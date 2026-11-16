@@ -15,9 +15,11 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 WORKDIR /app
 
-# Install system dependencies (curl for container healthcheck)
+# Install system dependencies (curl for container healthcheck, tesseract for local OCR)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
+    tesseract-ocr \
+    tesseract-ocr-eng \
     && rm -rf /var/lib/apt/lists/*
 
 # Install PyTorch CPU-only first to avoid heavy CUDA packages

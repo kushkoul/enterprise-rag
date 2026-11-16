@@ -97,7 +97,7 @@ class InMemoryVectorStore:
             "metadatas": metadatas,
         }
 
-    def search(self, query_embedding, top_k=5):
+    def search(self, query_embedding, top_k=5, where=None, **kwargs):
         if not self._docs:
             return {
                 "ids": [[]],

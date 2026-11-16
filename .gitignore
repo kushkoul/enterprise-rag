@@ -9,6 +9,9 @@ env/
 .env.*
 !.env.example
 
+# Local deployment assets (future cloud scope, preserved locally)
+deploy/
+
 # Python cache and bytecode
 __pycache__/
 *.py[cod]
@@ -17,11 +20,14 @@ __pycache__/
 *$py.class
 *.so
 
-# Data and vector database
-data/chroma/
-data/documents/
-data/processed/
-data/document_registry.json
+# Data, vector database and runtime databases
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.bin
+experiments/storage/
+
 
 # Frontend build and dependencies
 frontend/node_modules/

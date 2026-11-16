@@ -1,0 +1,322 @@
+{
+  "manifest_version": "1.0.0",
+  "run_id": "run_20261114_131718",
+  "status": "COMPLETED",
+  "configuration_fingerprint": "ec7f1ded94a37047",
+  "dataset_fingerprint": "042e3415ca29b728",
+  "created_at": "2026-11-14T13:17:18.104458+00:00",
+  "completed_at": "2026-11-14T13:17:47.118261+00:00",
+  "environment": {
+    "python_version": "3.14.10",
+    "google_genai_version": "3.2.0",
+    "chromadb_version": "1.5.9",
+    "pydantic_version": "2.14.3",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "configuration": {
+    "mode": "full",
+    "benchmark_split": "combined",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "retrieval_k": 5,
+    "generation_model": "gemini-2.5-flash",
+    "judge_model": "gemini-2.5-flash",
+    "max_api_calls": null,
+    "max_cost_usd": null,
+    "allow_live_api": false
+  },
+  "accounting": {
+    "total_requests": 0,
+    "total_generation_requests": 0,
+    "cached_requests": 0,
+    "actual_api_calls": 0,
+    "total_outbound_calls": 0,
+    "successful_api_calls": 0,
+    "failed_api_calls": 0,
+    "unmeasured_calls": 0,
+    "network_attempts_observed": 0,
+    "retry_attempts_observed": 0,
+    "errors_429": 0,
+    "errors_timeout": 0,
+    "errors_5xx": 0,
+    "errors_other": 0,
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_tokens": 0,
+    "committed_cost_usd": 0.0,
+    "reserved_cost_usd": 0.0,
+    "effective_cost_usd": 0.0,
+    "is_budget_exhausted": false,
+    "exhaustion_reason": null
+  },
+  "split_summaries": {
+    "multi_format": {
+      "split_name": "multi_format",
+      "query_count": 5,
+      "answerable_count": 4,
+      "unanswerable_count": 1,
+      "document_recall_at_k": 0.0,
+      "evidence_recovery_at_k": 0.0,
+      "standard_precision_at_k": 0.0,
+      "observed_precision_at_k": 0.0,
+      "chunk_recall_at_k": 0.0,
+      "mrr_at_k": 0.0,
+      "ndcg_at_k": 0.0,
+      "ndcg_annotation_type": "evidence",
+      "mean_generation_latency_ms": null,
+      "citation_resolution_rate": null,
+      "citation_document_alignment_rate": null,
+      "citation_location_alignment_rate": null,
+      "citation_semantic_support_rate": null,
+      "mean_answer_correctness": null,
+      "mean_raw_faithfulness": null,
+      "mean_verified_faithfulness": null,
+      "mean_relevance": null,
+      "mean_completeness": null,
+      "mean_refusal_appropriateness": null,
+      "mean_claim_evidence_support_rate": null
+    }
+  },
+  "query_records": [
+    {
+      "query_id": "Q01",
+      "question": "How many days of sick leave are employees entitled to per year?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q01",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 0,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": 0.0
+        },
+        "observed_precision_at_k": {
+          "5": 0.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 0.0
+        },
+        "chunk_recall_at_k": {
+          "5": 0.0
+        },
+        "doc_recall_at_k": {
+          "5": 0.0
+        },
+        "mrr": 0.0,
+        "ndcg_at_k": {
+          "5": 0.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 1,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 1,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q09",
+      "question": "According to the SLA matrix, what is the response time SLA and resolution target for Sev-1 Critical Outages?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q09",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 0,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": 0.0
+        },
+        "observed_precision_at_k": {
+          "5": 0.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 0.0
+        },
+        "chunk_recall_at_k": {
+          "5": 0.0
+        },
+        "doc_recall_at_k": {
+          "5": 0.0
+        },
+        "mrr": 0.0,
+        "ndcg_at_k": {
+          "5": 0.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 1,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 1,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q13",
+      "question": "What is the VPC CIDR block for the Primary Production Cluster in us-east-1?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q13",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 0,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": 0.0
+        },
+        "observed_precision_at_k": {
+          "5": 0.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 0.0
+        },
+        "chunk_recall_at_k": {
+          "5": 0.0
+        },
+        "doc_recall_at_k": {
+          "5": 0.0
+        },
+        "mrr": 0.0,
+        "ndcg_at_k": {
+          "5": 0.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 1,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 1,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q18",
+      "question": "What are the complete requirements for code deployment, including peer review rules and canary traffic rollout?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q18",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 0,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": 0.0
+        },
+        "observed_precision_at_k": {
+          "5": 0.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 0.0
+        },
+        "chunk_recall_at_k": {
+          "5": 0.0
+        },
+        "doc_recall_at_k": {
+          "5": 0.0
+        },
+        "mrr": 0.0,
+        "ndcg_at_k": {
+          "5": 0.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 1,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 1,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q25",
+      "question": "What is the company budget allowance for home office ergonomic chairs?",
+      "split": "multiformat_benchmark",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q25",
+        "split": "multiformat_benchmark",
+        "is_answerable": false,
+        "retrieved_chunks_count": 0,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 1,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 1,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    }
+  ]
+}

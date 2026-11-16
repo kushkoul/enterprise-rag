@@ -1,0 +1,2534 @@
+{
+  "manifest_version": "1.0.0",
+  "run_id": "run_offline_val_t1_combined",
+  "status": "COMPLETED",
+  "configuration_fingerprint": "c54c4a7eb9a6c3cb",
+  "dataset_fingerprint": "fa1728815d20b938",
+  "created_at": "2026-11-14T14:23:50.221414+00:00",
+  "completed_at": "2026-11-14T14:24:11.959384+00:00",
+  "environment": {
+    "python_version": "3.14.10",
+    "google_genai_version": "3.2.0",
+    "chromadb_version": "1.5.9",
+    "pydantic_version": "2.14.3",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "configuration": {
+    "mode": "retrieval_only",
+    "benchmark_split": "combined",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "retrieval_k": 5,
+    "generation_model": "gemini-2.5-flash",
+    "judge_model": "gemini-2.5-flash",
+    "max_api_calls": null,
+    "max_cost_usd": null,
+    "allow_live_api": false
+  },
+  "accounting": {
+    "total_requests": 0,
+    "total_generation_requests": 0,
+    "cached_requests": 0,
+    "actual_api_calls": 0,
+    "total_outbound_calls": 0,
+    "successful_api_calls": 0,
+    "failed_api_calls": 0,
+    "unmeasured_calls": 0,
+    "network_attempts_observed": 0,
+    "retry_attempts_observed": 0,
+    "errors_429": 0,
+    "errors_timeout": 0,
+    "errors_5xx": 0,
+    "errors_other": 0,
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_tokens": 0,
+    "committed_cost_usd": 0.0,
+    "reserved_cost_usd": 0.0,
+    "effective_cost_usd": 0.0,
+    "is_budget_exhausted": false,
+    "exhaustion_reason": null
+  },
+  "split_summaries": {
+    "leave_policy": {
+      "split_name": "leave_policy",
+      "query_count": 20,
+      "answerable_count": 15,
+      "unanswerable_count": 5,
+      "document_recall_at_k": 1.0,
+      "evidence_recovery_at_k": 1.0,
+      "standard_precision_at_k": 0.96,
+      "observed_precision_at_k": 0.96,
+      "chunk_recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 0.957,
+      "ndcg_annotation_type": "document_proxy",
+      "mean_generation_latency_ms": null,
+      "citation_resolution_rate": null,
+      "citation_document_alignment_rate": null,
+      "citation_location_alignment_rate": null,
+      "citation_semantic_support_rate": null,
+      "mean_answer_correctness": null,
+      "mean_raw_faithfulness": null,
+      "mean_verified_faithfulness": null,
+      "mean_relevance": null,
+      "mean_completeness": null,
+      "mean_refusal_appropriateness": null,
+      "mean_claim_evidence_support_rate": null
+    },
+    "multi_format": {
+      "split_name": "multi_format",
+      "query_count": 30,
+      "answerable_count": 24,
+      "unanswerable_count": 6,
+      "document_recall_at_k": 1.0,
+      "evidence_recovery_at_k": 0.9792,
+      "standard_precision_at_k": 0.7667,
+      "observed_precision_at_k": 0.7667,
+      "chunk_recall_at_k": 0.9792,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 0.9462,
+      "ndcg_annotation_type": "evidence",
+      "mean_generation_latency_ms": null,
+      "citation_resolution_rate": null,
+      "citation_document_alignment_rate": null,
+      "citation_location_alignment_rate": null,
+      "citation_semantic_support_rate": null,
+      "mean_answer_correctness": null,
+      "mean_raw_faithfulness": null,
+      "mean_verified_faithfulness": null,
+      "mean_relevance": null,
+      "mean_completeness": null,
+      "mean_refusal_appropriateness": null,
+      "mean_claim_evidence_support_rate": null
+    },
+    "combined": {
+      "split_name": "combined",
+      "query_count": 50,
+      "answerable_count": 39,
+      "unanswerable_count": 11,
+      "document_recall_at_k": 1.0,
+      "evidence_recovery_at_k": 0.9872,
+      "standard_precision_at_k": 0.841,
+      "observed_precision_at_k": 0.841,
+      "chunk_recall_at_k": 0.9872,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 0.9504,
+      "ndcg_annotation_type": "evidence",
+      "mean_generation_latency_ms": null,
+      "citation_resolution_rate": null,
+      "citation_document_alignment_rate": null,
+      "citation_location_alignment_rate": null,
+      "citation_semantic_support_rate": null,
+      "mean_answer_correctness": null,
+      "mean_raw_faithfulness": null,
+      "mean_verified_faithfulness": null,
+      "mean_relevance": null,
+      "mean_completeness": null,
+      "mean_refusal_appropriateness": null,
+      "mean_claim_evidence_support_rate": null
+    }
+  },
+  "query_records": [
+    {
+      "query_id": "LP-01",
+      "question": "How many sick leave days are employees entitled to?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-01",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-02",
+      "question": "How many earned leave days are employees entitled to?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-02",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-03",
+      "question": "How much earned leave can an employee in Pune carry forward?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-03",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-04",
+      "question": "What happens to earned leave when an employee leaves the company?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-04",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.8538687705482836
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-05",
+      "question": "How many consecutive days of sick leave can an employee take?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-05",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-06",
+      "question": "What documentation is required when sick leave exceeds three consecutive working days?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-06",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.8538687705482836
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-07",
+      "question": "Can sick leave be carried forward to the next leave year?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-07",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-08",
+      "question": "Can sick leave be clubbed with earned leave?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-08",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-09",
+      "question": "Is earned leave encashed when an employee resigns?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-09",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.8538687705482836
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-10",
+      "question": "Can employees use sick leave for vacation?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-10",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-11",
+      "question": "How many earned leave days can an employee in Hyderabad carry forward?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-11",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-12",
+      "question": "How many earned leave days can an employee in Gurugram carry forward?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-12",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-13",
+      "question": "Can employees take sick leave in half-day increments?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-13",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-14",
+      "question": "What happens if an employee has insufficient sick leave balance?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-14",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-15",
+      "question": "Can sick leave be encashed?",
+      "split": "regression_leave_policy",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-15",
+        "split": "regression_leave_policy",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9828197062931308
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-16",
+      "question": "What is the company's maternity leave policy?",
+      "split": "regression_leave_policy",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-16",
+        "split": "regression_leave_policy",
+        "is_answerable": false,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-17",
+      "question": "What is the company's paternity leave policy?",
+      "split": "regression_leave_policy",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-17",
+        "split": "regression_leave_policy",
+        "is_answerable": false,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-18",
+      "question": "What is the employee's annual bonus?",
+      "split": "regression_leave_policy",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-18",
+        "split": "regression_leave_policy",
+        "is_answerable": false,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-19",
+      "question": "What is the company's work from home policy?",
+      "split": "regression_leave_policy",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-19",
+        "split": "regression_leave_policy",
+        "is_answerable": false,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "LP-20",
+      "question": "What is the notice period for employees?",
+      "split": "regression_leave_policy",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "LP-20",
+        "split": "regression_leave_policy",
+        "is_answerable": false,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q01",
+      "question": "How many days of sick leave are employees entitled to per year?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q01",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q02",
+      "question": "What is the maximum consecutive duration allowed for sick leave without documentation?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q02",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q03",
+      "question": "How many earned leave days can an employee in Pune carry forward?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q03",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q04",
+      "question": "Can sick leave be encashed or carried forward to the next year?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q04",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q05",
+      "question": "What happens to accumulated earned leave when an employee resigns?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q05",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q06",
+      "question": "What interface must internal backend microservices expose for synchronous communication?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q06",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q07",
+      "question": "What is the maximum database connection pool size per pod?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q07",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 2,
+        "standard_precision_at_k": {
+          "5": 0.4
+        },
+        "observed_precision_at_k": {
+          "5": 0.4
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q08",
+      "question": "What is the acknowledgement window for primary on-call engineers during critical outages?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q08",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q09",
+      "question": "According to the SLA matrix, what is the response time SLA and resolution target for Sev-1 Critical Outages?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q09",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q10",
+      "question": "Who is the primary escalator for Sev-2 Major Degradation incidents and what is the resolution target?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q10",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q11",
+      "question": "What is the response time SLA and primary escalator for Sev-3 Minor Defects?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q11",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q12",
+      "question": "What percentage of traffic is routed to canary deployments during production rollout and for how long?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q12",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q13",
+      "question": "What is the VPC CIDR block for the Primary Production Cluster in us-east-1?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q13",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q14",
+      "question": "How often must production API keys and database credentials be rotated?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q14",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 2,
+        "standard_precision_at_k": {
+          "5": 0.4
+        },
+        "observed_precision_at_k": {
+          "5": 0.4
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q15",
+      "question": "What are the RPO and RTO targets defined for backup and disaster recovery?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q15",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 2,
+        "standard_precision_at_k": {
+          "5": 0.4
+        },
+        "observed_precision_at_k": {
+          "5": 0.4
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.7420981285103057
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q16",
+      "question": "At what threshold does the cluster CPU utilization alert trigger?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q16",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 3,
+        "standard_precision_at_k": {
+          "5": 0.6
+        },
+        "observed_precision_at_k": {
+          "5": 0.6
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q17",
+      "question": "Where are daily PostgreSQL snapshots stored and for how long?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q17",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 1,
+        "relevant_chunks_retrieved": 1,
+        "standard_precision_at_k": {
+          "5": 0.2
+        },
+        "observed_precision_at_k": {
+          "5": 0.2
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q18",
+      "question": "What are the complete requirements for code deployment, including peer review rules and canary traffic rollout?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q18",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.9323120348287457
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q19",
+      "question": "Summarize the rules for both sick leave carry forward limits and earned leave carry forward limits in Pune and Hyderabad.",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q19",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 5,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.7020976466720956
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q20",
+      "question": "Summarize the security controls regarding SSH access and failed login rate limits.",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q20",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 1,
+        "standard_precision_at_k": {
+          "5": 0.2
+        },
+        "observed_precision_at_k": {
+          "5": 0.2
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 0.5
+        },
+        "chunk_recall_at_k": {
+          "5": 0.5
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.6131471927654584
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q21",
+      "question": "What is the primary on-call alert acknowledgement SLA in the Engineering Handbook, and what is the maximum consecutive sick leave allowed in the Leave Policy?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q21",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q22",
+      "question": "What database connection pool limit is specified in the Engineering Handbook, and what is the PostgreSQL backup RPO target in the Infrastructure Audit?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q22",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q23",
+      "question": "Compare the response time SLA for a Sev-1 incident in the Engineering Handbook with the cross-region replication latency ceiling in the Infrastructure Audit.",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q23",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 5,
+        "standard_precision_at_k": {
+          "5": 1.0
+        },
+        "observed_precision_at_k": {
+          "5": 1.0
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 1.0
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q24",
+      "question": "What are the rules for credential rotation schedule in Infrastructure Audit and post-mortem drafting timeline in Engineering Handbook?",
+      "split": "multiformat_benchmark",
+      "is_answerable": true,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q24",
+        "split": "multiformat_benchmark",
+        "is_answerable": true,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 2,
+        "relevant_chunks_retrieved": 4,
+        "standard_precision_at_k": {
+          "5": 0.8
+        },
+        "observed_precision_at_k": {
+          "5": 0.8
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": 1.0
+        },
+        "chunk_recall_at_k": {
+          "5": 1.0
+        },
+        "doc_recall_at_k": {
+          "5": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at_k": {
+          "5": 0.7189728339724947
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q25",
+      "question": "What is the company budget allowance for home office ergonomic chairs?",
+      "split": "multiformat_benchmark",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q25",
+        "split": "multiformat_benchmark",
+        "is_answerable": false,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q26",
+      "question": "What is the policy for annual performance bonuses and stock grant vesting schedules?",
+      "split": "multiformat_benchmark",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q26",
+        "split": "multiformat_benchmark",
+        "is_answerable": false,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q27",
+      "question": "What is the corporate pet policy for dogs in the engineering office?",
+      "split": "multiformat_benchmark",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q27",
+        "split": "multiformat_benchmark",
+        "is_answerable": false,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q28",
+      "question": "What programming language is required for iOS mobile client development?",
+      "split": "multiformat_benchmark",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q28",
+        "split": "multiformat_benchmark",
+        "is_answerable": false,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q29",
+      "question": "What is the discount rate for corporate travel flights and hotel bookings?",
+      "split": "multiformat_benchmark",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q29",
+        "split": "multiformat_benchmark",
+        "is_answerable": false,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    },
+    {
+      "query_id": "Q30",
+      "question": "What is the exact brand and model of firewall hardware deployed in the EU datacenter?",
+      "split": "multiformat_benchmark",
+      "is_answerable": false,
+      "status": "COMPLETED",
+      "retrieval_metrics": {
+        "query_id": "Q30",
+        "split": "multiformat_benchmark",
+        "is_answerable": false,
+        "retrieved_chunks_count": 5,
+        "relevant_chunks_in_corpus": 0,
+        "relevant_chunks_retrieved": 0,
+        "standard_precision_at_k": {
+          "5": null
+        },
+        "observed_precision_at_k": {
+          "5": null
+        },
+        "relevant_evidence_recovery_at_k": {
+          "5": null
+        },
+        "chunk_recall_at_k": {
+          "5": null
+        },
+        "doc_recall_at_k": {
+          "5": null
+        },
+        "mrr": null,
+        "ndcg_at_k": {
+          "5": null
+        }
+      },
+      "retrieval_latency_ms": null,
+      "generation_result": null,
+      "citation_verification": null,
+      "generation_attempt_count": 0,
+      "generation_retry_eligibility": true,
+      "generation_failure_category": null,
+      "llm_sdk_latency_ms": null,
+      "cache_lookup_latency_ms": null,
+      "judge_output": null,
+      "judge_attempt_count": 0,
+      "judge_retry_eligibility": true,
+      "judge_failure_category": null,
+      "judge_sdk_latency_ms": null,
+      "error_message": null
+    }
+  ]
+}

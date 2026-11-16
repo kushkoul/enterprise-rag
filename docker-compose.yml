@@ -21,6 +21,8 @@ services:
       - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000,http://localhost:8000,http://127.0.0.1:8000}
       - ANONYMIZED_TELEMETRY=False
       - CHROMA_TELEMETRY=False
+      - N8N_WEBHOOK_URL=${N8N_WEBHOOK_URL:-http://n8n:5678/webhook/document-lifecycle}
+      - N8N_WEBHOOK_SECRET=${N8N_WEBHOOK_SECRET}
     volumes:
       - rag_data:/app/data
     healthcheck:
@@ -29,6 +31,40 @@ services:
       timeout: 5s
       retries: 3
       start_period: 25s
+
+  n8n:
+    image: n8nio/n8n:2.47.5
+    container_name: enterprise_rag_n8n
+    restart: unless-stopped
+    profiles:
+      - automation
+    ports:
+      - "127.0.0.1:5678:5678"
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1024m
+    mem_reservation: 256m
+    cpus: 2.0
+    environment:
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+      - N8N_METRICS=false
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_DEFAULT_BINARY_DATA_MODE=default
+      - N8N_PAYLOAD_SIZE_MAX=16
+      - GENERIC_TIMEZONE=UTC
+      - N8N_SECURE_COOKIE=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
 
   frontend:
     build:
@@ -60,3 +96,5 @@ services:
 volumes:
   rag_data:
     name: enterprise_rag_data
+  n8n_data:
+    name: enterprise_rag_n8n_data

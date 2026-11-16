@@ -1,0 +1,237 @@
+{
+  "name": "Enterprise Document Lifecycle Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "document-lifecycle",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "7c1b52a1-0e12-4c28-879e-4e4b2d56a101",
+      "name": "Document Lifecycle Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "document-lifecycle"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Validate payload structure and required metadata fields\nconst raw = $input.first().json;\nconst item = (raw && raw.body && typeof raw.body === 'object') ? raw.body : raw;\n\nconst requiredFields = ['event_id', 'event_type', 'tenant_id', 'filename', 'status', 'timestamp'];\nfor (const field of requiredFields) {\n  if (!item[field]) {\n    throw new Error(`Invalid event payload: missing required field '${field}'`);\n  }\n}\n\n// 2. Validate allowed event types\nconst allowedTypes = [\n  'document.ingested',\n  'document.ingestion_failed',\n  'document.version_created',\n  'document.deleted',\n  'document.restored'\n];\nif (!allowedTypes.includes(item.event_type)) {\n  throw new Error(`Unsupported event_type: '${item.event_type}'`);\n}\n\n// 3. Defense-in-depth: Ensure no prohibited content fields exist\nconst prohibitedFields = ['text', 'content', 'chunks', 'embeddings', 'file_bytes', 'password', 'jwt'];\nfor (const prohibited of prohibitedFields) {\n  if (item[prohibited] !== undefined) {\n    delete item[prohibited];\n  }\n}\n\n// 4. Sliding-window idempotency check\nlet isDuplicate = false;\ntry {\n  const staticData = $getWorkflowStaticData('global');\n  staticData.processedEvents = staticData.processedEvents || [];\n  if (staticData.processedEvents.includes(item.event_id)) {\n    isDuplicate = true;\n  } else {\n    staticData.processedEvents.push(item.event_id);\n    if (staticData.processedEvents.length > 500) {\n      staticData.processedEvents.shift();\n    }\n  }\n} catch (e) {\n  // Test execution mode fallback\n}\n\nif (isDuplicate) {\n  return [{\n    json: {\n      ...item,\n      is_duplicate: true,\n      action: 'DUPLICATE_EVENT_DROPPED',\n      processed_at: new Date().toISOString()\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    ...item,\n    is_duplicate: false,\n    processed_at: new Date().toISOString(),\n    pipeline: 'enterprise-rag-automation'\n  }\n}];"
+      },
+      "id": "8d2c63b2-1f23-5d39-980f-5f5c3e67b202",
+      "name": "Validate Event Schema",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1a2b3c4-cond-001",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "success",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c1a2b3c4-cond-002",
+              "leftValue": "={{ $json.is_duplicate }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9e3d74c3-2034-6e4a-a910-606d4f78c303",
+      "name": "Route Event Type",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\n\nreturn [{\n  json: {\n    audit_event: item.event_type ? item.event_type.toUpperCase().replace('.', '_') : 'DOCUMENT_LIFECYCLE_EVENT',\n    event_id: item.event_id,\n    tenant_id: item.tenant_id,\n    document_id: item.document_id,\n    version_id: item.version_id,\n    filename: item.filename,\n    pages_processed: item.pages_processed || 1,\n    chunks_created: item.chunks_created || 0,\n    status: (item.status || 'COMPLETED').toUpperCase(),\n    timestamp: item.timestamp,\n    summary: `Document '${item.filename}' (doc_id: ${item.document_id}, ver: ${item.version_id || 'N/A'}) event '${item.event_type}' processed for tenant '${item.tenant_id}'.`\n  }\n}];"
+      },
+      "id": "af4e85d4-3145-7f5b-ba21-717e5089d404",
+      "name": "Format Ingestion Audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-success-action",
+              "name": "notification_action",
+              "value": "LOG_AUDIT_SUCCESS",
+              "type": "string"
+            },
+            {
+              "id": "set-success-status",
+              "name": "delivery_state",
+              "value": "RECORDED",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b05f96e5-4256-806c-cb32-828f6190e505",
+      "name": "Record Success Audit",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\n\nreturn [{\n  json: {\n    audit_event: 'DOCUMENT_INGESTION_FAILED',\n    event_id: item.event_id,\n    tenant_id: item.tenant_id,\n    document_id: item.document_id || 'UNKNOWN',\n    filename: item.filename,\n    error_type: item.error_type || 'ProcessingError',\n    status: 'FAILED',\n    timestamp: item.timestamp,\n    alert_severity: 'HIGH',\n    summary: `ALERT: Document ingestion failed for '${item.filename}' in tenant '${item.tenant_id}'. Error: ${item.error_type || 'ProcessingError'}`\n  }\n}];"
+      },
+      "id": "c160a7f6-5367-917d-dc43-93907201f606",
+      "name": "Format Failure Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-failure-action",
+              "name": "notification_action",
+              "value": "DISPATCH_SECURITY_ALERT",
+              "type": "string"
+            },
+            {
+              "id": "set-failure-state",
+              "name": "delivery_state",
+              "value": "ALERT_TRIGGERED",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d271b807-6478-a28e-ed54-04a183120707",
+      "name": "Trigger Failure Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Document Lifecycle Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Event Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Event Schema": {
+      "main": [
+        [
+          {
+            "node": "Route Event Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Event Type": {
+      "main": [
+        [
+          {
+            "node": "Format Ingestion Audit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Failure Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Ingestion Audit": {
+      "main": [
+        [
+          {
+            "node": "Record Success Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Failure Alert": {
+      "main": [
+        [
+          {
+            "node": "Trigger Failure Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "enterprise-rag"
+    },
+    {
+      "name": "document-lifecycle"
+    }
+  ]
+}

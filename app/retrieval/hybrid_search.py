@@ -7,6 +7,37 @@ from rank_bm25 import BM25Okapi
 logger = logging.getLogger(__name__)
 
 
+def _evaluate_meta_condition(meta: dict, condition: dict) -> bool:
+    """
+    Evaluates ChromaDB-style where conditions against in-memory chunk metadata dict.
+    Supports $and, $or, $ne, $eq, $in, $nin, and direct key-value matching.
+    """
+    for key, value in condition.items():
+        if key == "$and":
+            if not isinstance(value, list) or not all(_evaluate_meta_condition(meta, sub) for sub in value):
+                return False
+        elif key == "$or":
+            if not isinstance(value, list) or not any(_evaluate_meta_condition(meta, sub) for sub in value):
+                return False
+        elif isinstance(value, dict):
+            # Operator dict, e.g. {"$ne": "superseded"}
+            actual_val = meta.get(key)
+            for op, target in value.items():
+                if op == "$eq" and actual_val != target:
+                    return False
+                elif op == "$ne" and actual_val == target:
+                    return False
+                elif op == "$in" and (actual_val not in target):
+                    return False
+                elif op == "$nin" and (actual_val in target):
+                    return False
+        else:
+            # Direct equality match
+            if meta.get(key) != value:
+                return False
+    return True
+
+
 @dataclass(frozen=True)
 class BM25IndexSnapshot:
     """Immutable snapshot of the BM25 index and corpus metadata for thread-safe queries."""
@@ -54,7 +85,7 @@ class HybridRetriever:
         return self._snapshot.corpus_metadatas
 
     def _tokenize(self, text: str) -> list[str]:
-        # Simple whitespace tokenization. 
+        # Simple whitespace tokenization.
         # In a more advanced version, we'd use NLTK or spacy.
         return text.lower().split()
 
@@ -161,9 +192,10 @@ class HybridRetriever:
     def _initialize_bm25(self) -> None:
         self.refresh_index()
 
-    def search(self, question: str, top_k: int = 5) -> dict:
+    def search(self, question: str, top_k: int = 5, where: Optional[dict] = None) -> dict:
         """
         Search using both Semantic and BM25, then fuse with RRF.
+        Supports where metadata filtering to isolate active, historical, or specific documents.
         If BM25 is unavailable (e.g. index reset or invalidated), falls back
         to semantic-only retrieval from the vector store.
         Returns the original semantic 'distances' for thresholding.
@@ -171,12 +203,20 @@ class HybridRetriever:
         # Capture current snapshot reference atomically for consistent in-flight query execution
         snapshot = self._snapshot
 
+        where_filter = where if where is not None else {
+            "$and": [
+                {"status": {"$ne": "superseded"}},
+                {"status": {"$ne": "soft_deleted"}},
+            ]
+        }
+
         if not snapshot.bm25:
             logger.warning("BM25 index unavailable; performing semantic-only retrieval fallback.")
             query_embedding = self.embedder.embed_text(question)
             semantic_results = self.vector_store.search(
                 query_embedding=query_embedding,
-                top_k=top_k
+                top_k=top_k,
+                where=where_filter,
             )
             return {
                 "documents": semantic_results.get("documents", [[]]),
@@ -188,19 +228,25 @@ class HybridRetriever:
         query_embedding = self.embedder.embed_text(question)
         semantic_results = self.vector_store.search(
             query_embedding=query_embedding,
-            top_k=top_k * 2  # Fetch more for better overlap
+            top_k=top_k * 2,  # Fetch more for better overlap
+            where=where_filter,
         )
 
         semantic_ids = semantic_results.get("ids", [[]])[0]
         semantic_distances = semantic_results.get("distances", [[]])[0]
         dist_map = dict(zip(semantic_ids, semantic_distances))
 
-        # 2. BM25 Search
+        # 2. BM25 Search with where_filter filtering
         tokenized_query = self._tokenize(question)
         bm25_scores = snapshot.bm25.get_scores(tokenized_query)
 
+        valid_bm25_indices = [
+            i for i in range(len(bm25_scores))
+            if _evaluate_meta_condition(snapshot.corpus_metadatas[i], where_filter)
+        ]
+
         top_bm25_indices = sorted(
-            range(len(bm25_scores)),
+            valid_bm25_indices,
             key=lambda i: bm25_scores[i],
             reverse=True
         )[:top_k]

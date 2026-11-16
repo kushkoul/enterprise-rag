@@ -8,9 +8,18 @@ python-dotenv>=1.0.0
 # LLM & Generation
 google-genai>=0.1.1
 
+# Authentication & Security
+bcrypt>=4.2.0
+
+# Agentic Workflows & State Graph
+langgraph==1.2.22
+
 # Document Ingestion & Processing
 pymupdf>=1.24.0
+pytesseract>=0.3.13
+pillow>=11.0.0
 langchain-text-splitters>=0.2.0
+defusedxml>=0.7.1
 
 # Vector Database, Embeddings & Retrieval
 sentence-transformers>=3.0.0

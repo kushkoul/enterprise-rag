@@ -1,531 +1,317 @@
-# Enterprise Document Intelligence & RAG Platform
+# Enterprise Document Intelligence & Agentic RAG Platform
 
-[![Python](https://img.shields.io/badge/Python-3.14-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688.svg)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
-[![ChromaDB](https://img.shields.io/badge/ChromaDB-VectorStore-orange.svg)](https://www.trychroma.com/)
-[![Google GenAI](https://img.shields.io/badge/Google%20GenAI-Gemini%20Flash-4285F4.svg)](https://ai.google.dev/)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg)](https://www.docker.com/)
+[![Python](https://img.shields.io/badge/Python-3.14.10-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-19.0-61DAFB.svg?logo=react&logoColor=black)](https://react.dev/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-1.2.22-FF6F00.svg)](https://langchain-ai.github.io/langgraph/)
+[![ChromaDB](https://img.shields.io/badge/ChromaDB-0.5+-FF6600.svg)](https://www.trychroma.com/)
+[![n8n](https://img.shields.io/badge/n8n-2.47.5-EA4B71.svg?logo=n8n&logoColor=white)](https://n8n.io/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg?logo=docker&logoColor=white)](https://www.docker.com/)
+[![Tests](https://img.shields.io/badge/Tests-202%20Passed-brightgreen.svg)]()
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-An enterprise-focused Retrieval-Augmented Generation (RAG) prototype designed for verifiable, citation-backed natural language query resolution over internal organizational policy and operational PDF documents.
-
-Built with **Python 3.14**, **FastAPI**, **Sentence Transformers**, **ChromaDB**, **Rank-BM25**, **Cross-Encoder Reranking**, and **Google Gemini** (`gemini-3.1-flash-lite`), alongside a **React 19 + Vite** web interface and an orchestrated **Docker Compose** container stack.
-
-> [!NOTE]
-> Detailed technical specifications, pipeline diagrams, and component interactions are documented in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+An enterprise-grade, multi-tenant Document Intelligence and Retrieval-Augmented Generation (RAG) platform. Designed for verifiable, citation-backed query resolution over internal organizational knowledge with strict tenant isolation, role-based access control (RBAC), multi-format ingestion, agentic LangGraph reasoning cycles, n8n business process automation, and production observability.
 
 ---
 
-## 📖 Problem Statement & Overview
+## 📑 Table of Contents
 
-Enterprise operational knowledge (HR policies, travel manuals, standard operating procedures, compliance guides) is typically stored in lengthy, dense PDF documents. Finding answers to specific questions often requires tedious manual searching across multiple files.
+- [Executive Summary & Business Value](#-executive-summary--business-value)
+- [Key Capabilities](#-key-capabilities)
+- [System Architecture](#-system-architecture)
+- [Technology Stack](#-technology-stack)
+- [Core Subsystems](#-core-subsystems)
+  - [1. Multi-Format Ingestion & OCR Fallback](#1-multi-format-ingestion--ocr-fallback)
+  - [2. Persistent Hybrid Retrieval & Reranking](#2-persistent-hybrid-retrieval--reranking)
+  - [3. LangGraph Agentic RAG Workflow](#3-langgraph-agentic-rag-workflow)
+  - [4. Authentication, RBAC & Tenant Isolation](#4-authentication-rbac--tenant-isolation)
+  - [5. Document Versioning & Soft Deletion](#5-document-versioning--soft-deletion)
+  - [6. n8n Enterprise Workflow Automation](#6-n8n-enterprise-workflow-automation)
+  - [7. Interactive Multi-Doc UI & Execution Trace Viewer](#7-interactive-multi-doc-ui--execution-trace-viewer)
+  - [8. Offline Evaluation Framework (RAG Triad)](#8-offline-evaluation-framework-rag-triad)
+- [Quickstart: Local Docker Deployment](#-quickstart-local-docker-deployment)
+- [Default Verified Demo Accounts](#-default-verified-demo-accounts)
+- [AWS Cloud Deployment Preparation](#-aws-cloud-deployment-preparation)
+- [Production Observability & Metrics](#-production-observability--metrics)
+- [Documentation Index](#-documentation-index)
+- [License](#-license)
 
-Traditional search solutions present significant trade-offs:
-- **Lexical keyword search:** Fails when questions use synonyms or natural phrasing differing from document text.
-- **Pure LLM answering (without RAG):** Prone to hallucinations, lacks verifiable source attribution, and cannot answer questions accurately based on private internal organizational policies not present in its training data.
-- **Basic vector search:** Struggles with exact terminology, clause numbers, acronyms, or specific organizational names.
+---
 
-**The Solution:** This platform implements a hybrid, multi-stage RAG architecture:
-1. **Hybrid Retrieval:** Fuses dense semantic embeddings (`all-MiniLM-L6-v2` in ChromaDB) with sparse lexical search (`BM25Okapi`) via Reciprocal Rank Fusion (RRF, $k=60$).
-2. **Relevance Gating:** Applies a cosine distance threshold ($\min(\text{distance}) \le 0.95$) that refuses out-of-scope questions deterministically without burning LLM API quota.
-3. **Strict Grounding:** Restricts LLM generation exclusively to the provided context chunks.
-4. **Verifiable Citations:** Replaces internal citation tokens programmatically with validated `[Document.pdf, Page X]` citations, stripping any hallucinated citation references.
+## 💼 Executive Summary & Business Value
+
+Enterprise knowledge is frequently locked inside dense, unstructured documents (HR policies, technical runbooks, compliance standards, contracts, and financial spreadsheets). Traditional keyword search fails when inquiries use conversational language, while ungrounded LLMs produce confident hallucinations without verifiable source attribution.
+
+This platform bridges that gap by combining **dense semantic embeddings**, **sparse lexical search (BM25)**, **cross-encoder reranking**, and **state-machine agentic workflows** with enterprise security constraints:
+- **Zero Hallucination Tolerance:** Answers are synthesized exclusively from retrieved document chunks and verified against explicit citation claims. Unverifiable claims trigger deterministic fallback.
+- **Strict Multi-Tenant Isolation:** Complete logical separation across tenants with defense-in-depth authorization fences across both retrieval and generation stages.
+- **Explainable Reasoning:** Users inspect full LangGraph reasoning steps (Query Classification, Retrieval, Relevance Grading, Query Rewriting, Grounded Generation, Citation Verification) directly in the web UI.
+- **Operational Automation:** Document lifecycle events (ingestion, new revisions, restoration, deletion) automatically trigger business workflows via an embedded, secure n8n instance.
+
+---
+
+## 🚀 Key Capabilities
+
+| Capability | Technical Implementation |
+| :--- | :--- |
+| **Multi-Format Ingestion** | Native extraction for PDF (PyMuPDF), Word DOCX (defusedxml / python-docx), Excel XLSX (openpyxl tabular row linearizer), and Plain Text. |
+| **Local OCR Fallback** | Automated fallback to local Tesseract OCR engine for scanned image PDFs containing $< 20$ native text characters. |
+| **Hybrid Retrieval** | Reciprocal Rank Fusion ($k=60$) fusing ChromaDB dense vector search (`all-MiniLM-L6-v2`) with in-memory `BM25Okapi`. |
+| **Cross-Encoder Reranking** | Optional second-stage cross-encoder (`ms-marco-MiniLM-L-6-v2`) scoring query-chunk relevance. |
+| **LangGraph Agentic RAG** | 7-node cyclical state machine implementing query classification, authorized retrieval, LLM relevance grading, bounded query rewriting, grounded generation, citation verification, and deterministic fallback. |
+| **Multi-Tenant RBAC** | Role hierarchy (`admin`, `contributor`, `viewer`) with tenant isolation, bcrypt password hashing, and token-versioned JWT session invalidation. |
+| **Document Versioning** | SHA-256 content deduplication, automatic version numbering (`v1`, `v2`), revision superseding, and reversible soft deletion. |
+| **Interactive Trace UI** | Real-time visual timeline showing step execution durations, outcomes, query categories, and diagnostic metadata in React 19. |
+| **Enterprise Automation** | Containerized n8n workflow engine executing webhook-driven document lifecycle automations and scheduled health monitoring. |
+| **Offline Evaluation** | Automated evaluation suite measuring RAG Triad metrics (Context Relevance, Groundedness, Answer Relevance), MRR@k, NDCG@k, and cost tracking. |
+| **Production Observability** | Prometheus-compatible `/metrics` endpoint, structured logging, CloudWatch agent integration, and encrypted S3 backup scripts. |
 
 ---
 
 ## 🏛 System Architecture
 
-```
-[ User PDF Upload ]
-       │
-       ▼
-[ FastAPI Ingestion Engine: POST /documents/upload ]
-  ├── 1. Filename sanitization (Path traversal protection via Path.name)
-  ├── 2. Extension validation (.pdf only)
-  ├── 3. Binary header check (Validate %PDF- magic bytes & BOM)
-  ├── 4. Payload size limit enforcement (10 MB maximum)
-  ├── 5. SHA-256 content deduplication (409 Conflict if duplicate)
-  └── 6. PyMuPDF page-aware text extraction (< 20 char scanned-PDF guard)
-       │
-       ▼
-[ Chunking Engine (RecursiveCharacterTextSplitter) ]
-  ├── chunk_size = 800 chars, chunk_overlap = 120 chars
-  └── Tracks unique chunk_id, page_number, and source filename
-       │
-       ▼
-[ Dense Embedder: all-MiniLM-L6-v2 (CPU-only PyTorch) ]
-  └── Generates normalized 384-dimensional dense vectors
-       │
-       ▼
-[ ChromaDB Persistent Vector Store ]
-  └── Persists vectors and metadata in collection "enterprise_documents"
-       │
-       ▼
-[ Document Registry & Atomic BM25 Refresh ]
-  └── Updates document_registry.json and rebuilds in-memory BM25Okapi index
+```mermaid
+flowchart TD
+    subgraph Client ["Client Layer"]
+        Browser["React 19 SPA (Vite)"]
+    end
 
-────────────────────────────────────────────────────────────────────────────
+    subgraph Gateway ["Reverse Proxy & Security"]
+        Nginx["Nginx Reverse Proxy (Port 80/443)<br/>• TLS 1.2/1.3 Termination<br/>• Rate Limiting (/auth/login, /query)<br/>• Security Headers & CSP"]
+    end
 
-[ User Natural Language Question: POST /query ]
-       │
-       ▼
-[ RAGService Orchestration ]
-       │
-       ├─► [ Dense Semantic Search ] ──────┐
-       │   (ChromaDB top_k * 2)             │
-       │                                    ├──► [ Reciprocal Rank Fusion (RRF) ]
-       ├─► [ Sparse Lexical Search ] ──────┘    score = Σ 1 / (60 + rank)
-       │   (BM25Okapi in-memory index)           │
-       │                                         ▼
-       ├───────────────────────────────► [ Cross-Encoder Reranker (Optional) ]
-       │                                 (ms-marco-MiniLM-L-6-v2 over top pool)
-       │                                         │
-       ▼                                         ▼
-[ Relevance Distance Threshold Filter ] ◄────────┘
-  └── If min(distance) > 0.95:
-        Short-circuit: "I could not find this information in the provided documents."
-       │
-       ▼ (if distance <= 0.95)
-[ Prompt Assembly with Internal Citation IDs ]
-  ├── Grounding context formatted with [C1], [C2], ... tags
-  ├── Strict grounding rules (<CRITICAL_RULES>) prohibiting external knowledge
-  └── Boundary delimiter sanitization (<context>, <user_question>)
-       │
-       ▼
-[ Google Gemini LLM Generation ]
-  └── Generates response with inline [C#] references (gemini-3.1-flash-lite)
-       │
-       ▼
-[ Programmatic Citation Resolution ]
-  ├── Resolves internal [C#] tags to verified metadata: [Filename.pdf, Page X]
-  ├── Detects and automatically strips invalid/hallucinated citation IDs
-  └── Produces deduplicated source reference array
-       │
-       ▼
-[ React 19 Frontend / REST JSON Response ]
-```
+    subgraph Application ["FastAPI Application Backend (Port 8000)"]
+        AuthMiddleware["JWT Auth & Tenant Context Middleware"]
+        Router["API Router (/query, /documents, /auth, /metrics)"]
 
----
+        subgraph Engine ["RAG & Agentic Engine"]
+            LangGraphWF["LangGraph Agentic Workflow<br/>(StateGraph 7-Node State Machine)"]
+            StandardRAG["Standard Hybrid RAG Pipeline"]
+            Retriever["Hybrid Retriever<br/>(ChromaDB Dense + BM25Okapi Sparse)"]
+            Reranker["Cross-Encoder Reranker<br/>(ms-marco-MiniLM-L-6-v2)"]
+            LLM["Gemini LLM Integration<br/>(gemini-3.1-flash-lite)"]
+        end
 
-## 🚀 Key Features
+        subgraph Ingestion ["Document Ingestion Subsystem"]
+            IngestService["Ingestion Service & File Sanitizer"]
+            Loaders["Loaders: PDF, DOCX, XLSX, TXT"]
+            OCR["Local Tesseract OCR Engine"]
+            Chunker["Recursive Token Chunker (500 tokens, 50 overlap)"]
+            Registry["Document Registry & Version Store"]
+        end
 
-### 1. Document Management & Ingestion
-- **Multi-Layer Upload Validation:** Enforces `.pdf` extension validation, binary `%PDF-` magic-byte checking on chunk 0, 10 MB payload limits, and path traversal sanitization (`Path(filename).name`). Aborted or malformed uploads are immediately unlinked from disk.
-- **SHA-256 Deduplication:** Fingerprints uploaded files against `document_registry.json`, rejecting duplicates with `409 Conflict`.
-- **Scanned-PDF Guard:** PyMuPDF extraction verifies that extracted text exceeds minimum character thresholds (`MIN_TEXT_LENGTH = 20` chars/page), rejecting image-only scanned PDFs that require OCR.
-- **Page-Level Traceability:** Every chunk preserves source document name, page number, and unique chunk identifier.
-- **Cascading Deletion:** `DELETE /documents/{filename}` removes the raw PDF from disk, purges associated chunks from ChromaDB, updates the registry, and triggers an atomic rebuild of the BM25 index.
+        MetricsCollector["Prometheus Metrics Collector<br/>(/metrics Endpoint)"]
+    end
 
-### 2. Multi-Stage Hybrid Retrieval
-- **Dense + Sparse Hybrid Search:** Combines persistent vector search (`all-MiniLM-L6-v2` in ChromaDB) with an in-memory keyword index (`BM25Okapi`).
-- **Reciprocal Rank Fusion (RRF):** Fuses semantic and lexical candidate rankings using RRF ($k = 60$) to capture conceptual synonyms while preserving exact policy codes and terminology.
-- **Fail-Safe Retrieval Fallback:** If the BM25 index is uninitialized or invalidated, the retriever automatically falls back to dense semantic search without query interruptions.
-- **Cross-Encoder Neural Reranking:** Supports optional cross-encoder reranking (`ms-marco-MiniLM-L-6-v2`) over retrieved candidates for high-precision query-passage joint attention.
+    subgraph Automation ["Workflow Automation"]
+        N8N["n8n Automation Engine (Port 5678)<br/>• Document Lifecycle Webhook<br/>• Scheduled Health Monitoring"]
+    end
 
-### 3. Grounding, Security & Verified Citations
-- **Relevance Gate ($\min(\text{distance}) \le 0.95$):** Out-of-scope questions short-circuit before LLM generation, saving API costs and eliminating hallucinations on unsupported topics.
-- **Programmatic Citation Resolution:** The LLM references internal IDs (`[C1]`, `[C2]`), which the application replaces with verified `[filename.pdf, Page X]` strings. Hallucinated or out-of-range IDs are automatically detected and stripped.
-- **Delimiter Hardening:** XML boundary tags (`<user_question>`, `<context>`, `<critical_rules>`) are escaped to safe entities (`&lt;...&gt;`) to mitigate structural prompt tag injection attempts.
-- **CORS Hardening:** Configurable via `CORS_ORIGINS` environment variable, strictly prohibiting wildcard (`*`) origins when credentials are enabled.
+    subgraph Storage ["Persistent Storage Layer"]
+        ChromaStore[("ChromaDB Vector Store<br/>(HNSW + SQLite3)")]
+        BM25Store[("BM25 Pickled Index & Manifest")]
+        DocStore[("Raw Uploaded Documents Storage")]
+        UserStore[("Atomic User & Tenant Store (users.json)")]
+        N8NStore[("n8n SQLite Database (database.sqlite)")]
+    end
 
-### 4. Interactive Web Interface (React 19)
-- **Upload Progress Feedback:** Real-time feedback displaying uploaded filename, processed page count, and chunks created.
-- **Document Management:** Total indexed document count badge, human-readable file sizes, refresh control, empty state guidance, and delete confirmation with loading state.
-- **Citation-Tagged Answers:** Inline citation highlights in answer text.
-- **Source Classification:** Visually distinguishes **Cited Sources** (green badge for sources referenced in the answer) from **Retrieved Sources (Context)** (grey badge for passages retrieved by search but not cited in the answer).
-
----
-
-## 💻 User Interface & Screenshots
-
-> [!NOTE]
-> Visual interface mockups representing the running React 19 web application:
-
-### Document Management & Upload View
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│ Enterprise Document Intelligence & RAG Platform                        │
-│ Grounded, citation-backed answers over internal organizational policies│
-├──────────────────────────────────┬─────────────────────────────────────┤
-│ 📄 Document Management (3)       │ 💬 Enterprise Policy Query          │
-├──────────────────────────────────┼─────────────────────────────────────┤
-│ [ Select PDF File ] [ Upload ]   │ [ Ask a question about policies... ]│
-│                                  │                                     │
-│ Indexed Documents:               │ [ Submit Query ]                    │
-│ • Leanworx-Leave-Policy.pdf      │                                     │
-│   494.2 KB | [ Delete ]          │                                     │
-│ • HR-Policy-Manual-Template.pdf  │                                     │
-│   1.8 MB | [ Delete ]            │                                     │
-│ • 04-Policy-Manual-Apr-2016.pdf  │                                     │
-│   329.7 KB | [ Delete ]          │                                     │
-└──────────────────────────────────┴─────────────────────────────────────┘
-```
-
-### Query & Grounded Answer View
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│ 💬 Enterprise Policy Query                                             │
-├────────────────────────────────────────────────────────────────────────┤
-│ Question: What is the annual leave entitlement for full-time staff?    │
-│                                                                        │
-│ Generated Answer:                                                      │
-│ Full-time employees are entitled to 21 working days of paid annual     │
-│ leave per calendar year [Leanworx-Leave-Policy.pdf, Page 4]. Leave      │
-│ accrues on a monthly basis from the commencement date.                 │
-│                                                                        │
-│ Sources (2 retrieved):                                                 │
-│ ┌────────────────────────────────────────────────────────────────────┐ │
-│ │ 🟢 CITED SOURCE                                                    │ │
-│ │ Leanworx-Leave-Policy.pdf — Page 4 (Distance: 0.2814)              │ │
-│ └────────────────────────────────────────────────────────────────────┘ │
-│ ┌────────────────────────────────────────────────────────────────────┐ │
-│ │ ⚪ RETRIEVED SOURCE (CONTEXT)                                      │ │
-│ │ HR-Policy-Manual-Template.pdf — Page 12 (Distance: 0.6120)         │ │
-│ └────────────────────────────────────────────────────────────────────┘ │
-└────────────────────────────────────────────────────────────────────────┘
+    Browser -->|HTTP/HTTPS| Nginx
+    Nginx -->|Proxy Pass /auth, /query, /documents, /metrics| AuthMiddleware
+    AuthMiddleware --> Router
+    Router --> Engine
+    Router --> Ingestion
+    Router --> MetricsCollector
+    Ingestion --> Chunker --> ChromaStore
+    Ingestion --> Registry --> DocStore
+    Ingestion --> OCR
+    Engine --> Retriever
+    Retriever --> ChromaStore
+    Retriever --> BM25Store
+    Retriever --> Reranker --> LLM
+    Ingestion -->|Webhook Event Dispatch| N8N
+    Router --> UserStore
+    N8N --> N8NStore
 ```
 
 ---
 
 ## 🛠 Technology Stack
 
-| Domain | Technology | Version / Specification | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Language Runtime** | Python | **3.14** (Required baseline) | Backend application runtime |
-| **Web Framework** | FastAPI | 0.115+ | High-performance ASGI REST API |
-| **ASGI Server** | Uvicorn | Standard | Asynchronous HTTP server |
-| **PDF Extraction** | PyMuPDF (`fitz`) | 1.25+ | Fast page-aware PDF text extraction |
-| **Text Chunking** | LangChain Text Splitters | 0.3+ | Recursive character boundary splitting |
-| **Dense Embeddings** | Sentence Transformers | `all-MiniLM-L6-v2` | 384-dimensional dense vectors (CPU) |
-| **Vector Database** | ChromaDB | 0.6+ (`PersistentClient`) | Persistent cosine vector collection |
-| **Sparse Retrieval** | Rank-BM25 | `BM25Okapi` | In-memory lexical keyword indexing |
-| **Reranker** | Cross-Encoder | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Neural query-passage cross-attention |
-| **Generative LLM** | Google GenAI SDK | `gemini-3.1-flash-lite` | Grounded answer generation |
-| **Frontend UI** | React | 19.x + Vite 6.x | Single-Page Application (SPA) |
-| **Container Engine** | Docker & Docker Compose | Compose v2 | Multi-container orchestration |
-| **Web Server / Proxy**| Nginx | Alpine baseline | Frontend host & API reverse proxy |
+- **Backend Runtime:** Python 3.14.10, FastAPI 0.115+, Uvicorn
+- **Agentic Workflow Engine:** LangGraph 1.2.22, LangChain Core 1.8.0
+- **Frontend Application:** React 19.0, Vite 8.2, Modern Vanilla CSS
+- **Vector Database:** ChromaDB 0.5+ (HNSW index, embedded persistent mode)
+- **Embedding Model:** `sentence-transformers/all-MiniLM-L6-v2` (384-dimensional dense vectors)
+- **Lexical Search:** Rank-BM25 (`BM25Okapi`) with disk serialization and SHA-256 checksum manifests
+- **Reranking:** Cross-Encoder `cross-encoder/ms-marco-MiniLM-L-6-v2`
+- **Large Language Model:** Google Gemini (`gemini-3.1-flash-lite` via `google-genai` SDK)
+- **Document Extractors:** PyMuPDF (fitz), python-docx, openpyxl, defusedxml, pytesseract, Pillow
+- **OCR Engine:** Tesseract OCR (native binary in backend image)
+- **Workflow Automation:** n8n 2.47.5 (Docker service)
+- **Web Server / Reverse Proxy:** Nginx (Alpine-unprivileged)
+- **Containerization:** Docker Compose v2 (multi-stage builds, non-root users, security profiles)
+- **Observability:** Custom Prometheus 0.0.4 exposition format, AWS CloudWatch Agent integration
 
 ---
 
-## 📊 Evaluation & Benchmark Methodology
+## 🔍 Core Subsystems
 
-The platform includes an automated evaluation suite ([`tests/evaluation_questions.json`](tests/evaluation_questions.json) and [`scripts/compare_retrieval.py`](scripts/compare_retrieval.py)) consisting of 20 benchmark questions (15 in-scope answerable questions and 5 out-of-scope negative probes).
+### 1. Multi-Format Ingestion & OCR Fallback
+- Supports `.pdf`, `.docx`, `.xlsx`, and `.txt` up to 10 MB per file.
+- Strict path traversal prevention via `Path.name` sanitization and binary magic-byte inspection (`%PDF-`, `PK\x03\x04`).
+- Scanned PDF detection: When native text extraction yields $< 20$ characters on a page, the page is rendered at 300 DPI and processed through local Tesseract OCR.
+- Excel spreadsheet linearizer converts rows and tables into semantically tagged chunks preserving header relationships.
 
-### Metrics Definition
-Retrieval routing accuracy is evaluated using distance threshold classification ($\min(\text{distance}) \le 0.95$):
-- **Accuracy:** Proportion of queries correctly routed (accepted when answerable, rejected when out-of-scope).
-- **Precision:** Proportion of accepted queries that are genuinely answerable from the corpus.
-- **Recall:** Proportion of answerable queries successfully retrieved within threshold.
-- **F1 Score:** Harmonic mean of precision and recall.
+### 2. Persistent Hybrid Retrieval & Reranking
+- Combines dense semantic vector retrieval with sparse BM25 keyword scoring using **Reciprocal Rank Fusion (RRF)**:
+  $$\text{RRF\_Score}(d) = \frac{1}{60 + \text{rank}_{\text{dense}}(d)} + \frac{1}{60 + \text{rank}_{\text{sparse}}(d)}$$
+- The BM25 index is maintained in memory for sub-millisecond retrieval and persisted to disk alongside a SHA-256 manifest to detect tampering or index desynchronization.
+- Top candidate chunks are evaluated by a Cross-Encoder reranker to select the most relevant evidence for generation.
 
-### Verified Benchmark Performance
+### 3. LangGraph Agentic RAG Workflow
+A state machine compiled via LangGraph StateGraph:
+1. **Query Classification:** Determines intent (`document_qa`, `direct_greeting`, `out_of_scope`, `summarization`). Greetings and out-of-scope queries bypass retrieval immediately.
+2. **Authorized Retrieval:** Executes hybrid search strictly constrained to the authenticated user's tenant and document-level ACLs. Supports legacy chunks via verified tenant and source bounds.
+3. **Relevance Grading:** Grades retrieved chunks against the inquiry. If evidence is insufficient, triggers query rewriting.
+4. **Bounded Query Rewriting:** Rewrites the query up to 2 times to expand acronyms or clarify terminology before retrying retrieval.
+5. **Grounded Generation:** Enforces strict evidence synthesis with exact citation requirements (`[Document.pdf, Page X]`).
+6. **Citation Verification:** Confirms all cited chunk IDs exist, resolves document names and page references, and validates citation structural compliance.
+7. **Deterministic Fallback:** Returns an honest refusal message if evidence is missing or unverified.
 
-| Retrieval Configuration | Questions | Accuracy | Precision | Recall | F1 Score |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Dense Semantic Baseline** (`all-MiniLM-L6-v2`) | 20 | **95.00%** | **93.75%** | **100.00%** | **96.77%** |
-| **Hybrid Search** (Dense + BM25Okapi + RRF) | 20 | **95.00%** | **93.75%** | **100.00%** | **96.77%** |
-| **Hybrid + Cross-Encoder Reranker** | 20 | **95.00%** | **93.75%** | **100.00%** | **96.77%** |
+### 4. Authentication, RBAC & Tenant Isolation
+- **Role Hierarchy:**
+  - `admin`: Full tenant administration, user provisioning, role promotion, document upload/deletion/restore, and querying.
+  - `contributor`: Document upload, revision indexing, soft deletion, document restoration, and querying.
+  - `viewer`: Read-only access to query knowledge base and inspect authorized citations.
+- **Tenant Isolation:** Enforced at the database query layer, vector metadata filter layer, post-retrieval security fence, and LLM evidence packer. Cross-tenant queries return `HTTP 404 Not Found` to eliminate existence leakage.
 
-*Note: Confusion matrix across 20 test queries: $\text{True Positives} = 15$, $\text{True Negatives} = 4$, $\text{False Positives} = 1$, $\text{False Negatives} = 0$. The single false positive corresponds to Question 16 (maternity leave), which is marked negative in the dataset but is present in the policy document under Section 13.*
+### 5. Document Versioning & Soft Deletion
+- SHA-256 content deduplication rejects identical duplicate uploads with `HTTP 409 Conflict`.
+- Revisions uploaded for an existing document ID automatically increment version numbers (`v1` $\rightarrow$ `v2`), mark previous version chunks as `superseded`, and maintain historical version audit records.
+- Soft-deleted documents have their active chunks excluded from retrieval immediately while retaining version records for one-click restoration.
 
----
+### 6. n8n Enterprise Workflow Automation
+- Containerized n8n engine configured with separate persistent volume storage and encrypted credential handling.
+- **Document Lifecycle Automation Workflow:** Listens for backend webhook events (`document.ingested`, `document.version_created`, `document.soft_deleted`, `document.restored`, `document.ingestion_failed`) and executes automated processing logic.
+- **Health Monitoring Workflow:** Periodically polls the backend `/health` endpoint, logs service availability, and dispatches alerts on health failure.
 
-## 📁 Project Structure
+### 7. Interactive Multi-Doc UI & Execution Trace Viewer
+- Built in React 19 with a responsive layout:
+  - **Multi-Document Selector:** Multi-select interactive document chips with filename, version badge (`v1`), file type badge (`PDF`), and lifecycle status. Supports "Select All" and "Search All".
+  - **Workflow Mode Selector:** Toggle between **LangGraph Agentic RAG** (default) and **Standard Hybrid RAG**.
+  - **Collapsible Agentic Trace Viewer:** Displays real-time step cards for each LangGraph node with status badges (`completed`, `verified`, `rewritten`, `fallback`), execution duration in milliseconds, and expandable diagnostic metadata.
+  - **Formatted Citations:** Grounded inline citation tags linking directly to the retrieved reference cards.
 
-```
-enterprise-rag/
-├── app/
-│   ├── api/
-│   │   └── routes.py              # FastAPI endpoints (/query, /documents)
-│   ├── embeddings/
-│   │   └── embedder.py            # SentenceTransformer embedding generation
-│   ├── generation/
-│   │   ├── llm.py                 # Gemini API client wrapper with retries
-│   │   └── prompt.py              # Grounding prompts with [C#] citation markers
-│   ├── ingestion/
-│   │   ├── ingestion_service.py   # PDF ingestion pipeline coordinator
-│   │   ├── pdf_loader.py          # PyMuPDF text and page extraction
-│   │   └── text_cleaner.py        # Text sanitization and Unicode normalization
-│   ├── processing/
-│   │   └── chunker.py             # Recursive character chunking engine
-│   ├── retrieval/
-│   │   ├── hybrid_search.py       # BM25 + ChromaDB + RRF hybrid retriever
-│   │   └── reranker.py            # Cross-encoder neural reranker
-│   ├── vectorstore/
-│   │   └── chroma_store.py        # Persistent ChromaDB vector repository
-│   ├── config.py                  # Dynamic path and CORS configuration
-│   ├── logging_config.py          # Structured logging setup
-│   ├── main.py                    # FastAPI application initialization & CORS
-│   └── rag_service.py             # Complete RAG pipeline coordinator
-├── docs/
-│   └── ARCHITECTURE.md            # Comprehensive architecture documentation
-├── frontend/                      # React 19 + Vite web interface
-│   ├── src/                       # React source code (App.jsx, App.css)
-│   ├── Dockerfile                 # Multi-stage Node 22 + Nginx Alpine build
-│   └── nginx.conf                 # Nginx SPA & reverse proxy configuration
-├── scripts/                       # Evaluation, ingestion, and verification scripts
-│   ├── backup_volume.ps1          # Docker volume snapshot backup script
-│   ├── compare_retrieval.py       # 3-way retrieval benchmark comparison
-│   ├── evaluate_rag.py            # RAG pipeline evaluation
-│   ├── ingest.py                  # CLI bulk document ingestion
-│   ├── restore_volume.ps1         # Volume restore & safety rollback script
-│   └── test_grounding.py          # Grounding and citation tests
-├── tests/
-│   ├── evaluation_questions.json  # 20-question benchmark dataset
-│   └── test_bm25_lifecycle.py     # Unit test suite for BM25 lifecycle & threading
-├── .dockerignore                  # Docker build context exclusions
-├── .env.example                   # Environment variable template
-├── .gitignore                     # Git exclusion rules
-├── docker-compose.yml             # Docker Compose multi-service orchestration
-├── Dockerfile.backend             # Python 3.14 backend container specification
-├── nginx.conf                     # Root Nginx configuration
-├── requirements.txt               # Backend dependencies
-└── README.md                      # Project documentation
-```
+### 8. Offline Evaluation Framework (RAG Triad)
+- Built-in evaluation framework in `evaluation/`:
+  - **Context Relevance:** Precision, recall, MRR@k, and NDCG@k against ground-truth chunks.
+  - **Groundedness:** Automated LLM-as-a-Judge entailment verification detecting hallucinations.
+  - **Answer Relevance:** Semantic inquiry alignment and completeness scoring.
+  - **Cost & Latency Tracking:** Token counts, duration breakdown, and estimated API costs stored in an isolated SQLite `RunStore`.
 
 ---
 
-## ⚙️ Environment Configuration
+## ⚡ Quickstart: Local Docker Deployment
 
-Create a `.env` file in the project root based on `.env.example`:
+### Prerequisites
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (v25+) with Docker Compose v2.
+- A Google Gemini API key ([Google AI Studio](https://aistudio.google.com/)).
 
+### 1. Clone & Configure Environment
 ```bash
-cp .env.example .env
-```
-
-| Variable | Description | Default | Required |
-| :--- | :--- | :--- | :---: |
-| `GEMINI_API_KEY` | Google Gemini API key used for answer generation ([Google AI Studio](https://aistudio.google.com/)) | *(None)* | **Yes** |
-| `GEMINI_MODEL` | Google Gemini model identifier | `gemini-3.1-flash-lite` | No |
-| `DATA_DIR` | Base storage directory for ChromaDB, documents, and registry | `data` | No |
-| `CORS_ORIGINS` | Comma-separated list of allowed CORS origins | `http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174` | No |
-
-*Frontend Configuration:*
-The React frontend in `frontend/` reads `VITE_API_BASE_URL` from `frontend/.env` (template: `frontend/.env.example`), defaulting to `http://127.0.0.1:8000` when omitted in local development. In Docker, requests are proxied via Nginx.
-
----
-
-## 🚀 Execution & Setup Instructions
-
-### Option A: Docker Compose Deployment (Recommended)
-
-Docker Compose starts the backend, pre-caches the embedding models, builds the React frontend, and configures the Nginx reverse proxy automatically.
-
-#### Prerequisites
-- Docker Engine & Docker Compose installed and running.
-- Valid `GEMINI_API_KEY` in `.env`.
-
-#### 1. Build and Start Services
-```bash
-docker-compose up -d --build
-```
-
-#### 2. Check Service Status & Health
-```bash
-docker-compose ps
-```
-Both `enterprise_rag_backend` and `enterprise_rag_frontend` will report `Up (healthy)`.
-
-#### 3. Access the Applications
-- **Application Entry Point (Web Interface):** [http://localhost:3000](http://localhost:3000)
-- **Swagger API Documentation:** [http://localhost:3000/docs](http://localhost:3000/docs)
-- **Alternative ReDoc API View:** [http://localhost:3000/redoc](http://localhost:3000/redoc)
-- **Service Health Check:** [http://localhost:3000/health](http://localhost:3000/health)
-
-> [!NOTE]
-> In Docker Compose, backend port 8000 is internal to the Docker network (`enterprise-rag_default`) and is **not published to the host**. All client interactions and API documentation are routed through the Nginx reverse proxy on host port 3000. Direct access to FastAPI on port 8000 (`http://localhost:8000` / `http://127.0.0.1:8000`) is available only in local development mode (see Option B).
-
-#### 4. View Container Logs
-```bash
-# All logs
-docker-compose logs -f
-
-# Backend logs only
-docker-compose logs -f backend
-
-# Frontend logs only
-docker-compose logs -f frontend
-```
-
-#### 5. Stop Containers
-```bash
-# Stop containers (preserves persistent volume enterprise_rag_data)
-docker-compose down
-
-# Stop containers and reset database volume
-docker-compose down -v
-```
-
-#### 6. Docker Volume Backup & Restore
-
-##### Local Data vs. Docker Named Volume Data
-- **Local Development Data (`data/`):** When running Uvicorn and Vite directly on your host machine, persistent ChromaDB records, uploaded documents, and `document_registry.json` are stored in the root `data/` directory.
-- **Docker Volume Data (`enterprise_rag_data`):** When running under Docker Compose, the backend container mounts the named volume `enterprise_rag_data` to `/app/data`. The host `data/` directory is completely isolated and never modified by Docker containers.
-
-##### Why the Backend Must Be Quiescent During Backup
-ChromaDB utilizes SQLite metadata alongside discrete HNSW vector index binary files (`data_level0.bin`, `header.bin`, `length.bin`, `link_lists.bin`). If a filesystem-level archive is created while the application is actively processing uploads or writing records, the SQLite database and HNSW binary indices may become desynchronized or suffer torn pages. The provided backup script safely stops `enterprise_rag_backend` during snapshot creation and restarts it immediately upon completion to guarantee a consistent snapshot.
-
-##### Create a Backup
-Backups are archived outside Docker storage into the host `backups/` directory (ignored by Git):
-```powershell
-# Windows PowerShell (backs up enterprise_rag_data to backups/ by default)
-.\scripts\backup_volume.ps1
-
-# Specify a custom volume or backup directory
-.\scripts\backup_volume.ps1 -VolumeName "enterprise_rag_data" -BackupDir "C:\backups"
-```
-The backup script:
-1. Gracefully pauses the backend container to ensure SQLite transaction consistency.
-2. Creates a timestamped `.tar.gz` archive with preserved file permissions.
-3. Verifies archive structure and integrity via test extraction (`tar tzf`).
-4. Restarts the backend service and outputs the archive path, size, and SHA-256 fingerprint.
-
-##### Restore from a Backup
-To restore a volume from an existing archive:
-```powershell
-# Interactive restore (prompts for confirmation before modifying volume)
-.\scripts\restore_volume.ps1 -ArchivePath "backups\rag_backup_enterprise_rag_data_YYYYMMDD_HHMMSS.tar.gz"
-
-# Non-interactive / CI automation (bypasses prompt with -Force)
-.\scripts\restore_volume.ps1 -ArchivePath "backups\rag_backup_enterprise_rag_data_YYYYMMDD_HHMMSS.tar.gz" -Force
-```
-The restore script:
-1. Scans all archive entries for directory traversal sequences (`..`, absolute paths, drive letters) and validates archive readability.
-2. Stops running backend and frontend containers to prevent concurrent database writes.
-3. Creates a pre-restore safety snapshot of the target volume (`rag_safety_pre_restore_*.tar.gz`) before making any changes.
-4. Cleans the target volume (without deleting the named volume) and extracts archive contents with correct `raguser:raggroup` non-root permissions.
-5. Verifies post-restore filesystem integrity (`chroma.sqlite3` and `document_registry.json`).
-6. Restarts services and confirms healthcheck status.
-
----
-
-### Option B: Local Development Setup (Manual)
-
-#### Prerequisites
-- **Python 3.14** (Supported development baseline)
-- **Node.js 18+** & npm
-- Google Gemini API key
-
-#### 1. Backend Setup
-```bash
-# 1. Clone repository
-git clone https://github.com/kushkoul/enterprise-rag.git
+git clone https://github.com/your-org/enterprise-rag.git
 cd enterprise-rag
 
-# 2. Create and activate Python 3.14 virtual environment
-python -m venv .venv
-
-# Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
-# Linux / macOS:
-source .venv/bin/activate
-
-# 3. Install backend dependencies (installs CPU PyTorch and requirements)
-pip install -r requirements.txt
-
-# 4. Configure environment
+# Copy environment template
 cp .env.example .env
-# Edit .env and set GEMINI_API_KEY
-
-# 5. Start FastAPI development server
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
-- Interactive API Documentation: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-- Alternative ReDoc View: [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
 
-#### 2. Frontend Setup
-In a separate terminal window:
+Edit `.env` and set your secrets:
+```ini
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.1-flash-lite
+JWT_SECRET_KEY=generate_64_char_hex_secret
+INITIAL_ADMIN_PASSWORD=your_strong_admin_password_min_8_chars
+N8N_ENCRYPTION_KEY=generate_32_char_hex_key
+N8N_WEBHOOK_SECRET=generate_32_char_hex_secret
+```
+
+### 2. Launch the Platform
 ```bash
-cd frontend
-npm install
-npm run dev
+# Start all services (Backend, Frontend, n8n Automation)
+docker compose --profile automation up -d --build
 ```
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### 3. Verify Health
+```bash
+docker compose ps
+```
+All three services (`enterprise_rag_backend`, `enterprise_rag_frontend`, `enterprise_rag_n8n`) will report `(healthy)`.
+
+### 4. Open Application
+Navigate to [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 📡 REST API Reference
+## 👥 User Accounts & Role-Based Access Control
 
-The backend exposes the following REST endpoints:
+The platform uses an atomic, bcrypt-hashed user store. The following standard organizational accounts are pre-configured in the platform user store for testing:
 
-| Method | Endpoint | Description | Request Payload / Params | Response |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/documents/upload` | Upload and ingest PDF document | `multipart/form-data` with `file: <binary>` | `{filename, pages_processed, chunks_created, status}` |
-| `GET` | `/documents` | List all indexed documents | None | `{documents: [{filename, size, document_hash, status}], total}` |
-| `DELETE` | `/documents/{filename}` | Delete document and purge vector chunks | Path parameter `filename` | `{message: "Document deleted successfully.", filename}` |
-| `POST` | `/query` | Execute grounded natural language RAG query | JSON: `{question: str, top_k: int}` | `{answer: str, sources: [{source, page_number, distance}]}` |
-| `GET` | `/docs` | Interactive OpenAPI Swagger UI | None | HTML Swagger UI |
-| `GET` | `/redoc` | Interactive ReDoc Documentation | None | HTML ReDoc |
-| `GET` | `/openapi.json` | OpenAPI 3.0 JSON Specification | None | JSON schema |
+| Email | Role | Access Scope |
+| :--- | :--- | :--- |
+| `admin@enterprise.local` | `admin` | Full tenant administration, user management, document upload, delete, restore, querying |
+| `contributor@enterprise.local` | `contributor` | Document upload, new version indexing, soft delete, restore, querying |
+| `viewer@enterprise.local` | `viewer` | Read-only querying, authorized citation inspection |
 
----
-
-## 🧪 Testing & Verification
-
-### 1. Run Unit Tests
-Execute the fast in-memory unit test suite (validates BM25 lifecycle, thread-safe snapshot updates, and eviction safety):
-```bash
-python -m unittest discover -s tests
-```
-
-### 2. Run Retrieval Benchmarks
-Compare retrieval configurations against the 20-question benchmark dataset:
-```bash
-python scripts/compare_retrieval.py
-```
-
-### 3. Run Grounding & Citation Tests
-Test relevance thresholding, XML delimiter sanitization, and programmatic citation resolution:
-```bash
-python scripts/test_grounding.py
-```
-
-### 4. Run RAG Pipeline Evaluation
-Evaluate end-to-end question answering and refusal behavior:
-```bash
-python scripts/evaluate_rag.py
-```
+> [!TIP]
+> **Secure Administrator Password Reset:**
+> To reset an account password securely without exposing credentials in shell history or logs:
+> ```bash
+> docker exec -it enterprise_rag_backend python scripts/reset_password.py --email admin@enterprise.local
+> ```
 
 ---
 
-## 🔒 Security Posture & Limitations
+## 🚀 Future Scope: Cloud Deployment & Scaling
 
-### Defenses Implemented
-- **PDF Binary Signature Verification:** Streams and validates `%PDF-` bytes on chunk 0, rejecting malicious non-PDF files.
-- **Path Traversal Protection:** Strips directory separators using `Path(filename).name`.
-- **Structural XML Delimiter Hardening:** `build_rag_prompt` disarms structural XML breakout tags (`<user_question>`, `<context>`, `<critical_rules>`) by converting them to safe entities (`&lt;...&gt;`).
-- **Strict Distance Threshold:** Short-circuits queries when vector distance exceeds 0.95.
-- **Environment-Driven CORS:** Restricts cross-origin requests via `CORS_ORIGINS` and rejects wildcard (`*`) origins when credentials are enabled.
-- **Container Isolation:** Backend container runs under non-root user `raguser`.
+The current application has been thoroughly verified locally using Docker Compose. Future production deployment to public cloud providers is documented in [docs/FUTURE_SCOPE.md](docs/FUTURE_SCOPE.md):
 
-### External Provider Data Handling & Privacy
-- **Transmission to Google Gemini API:** While document ingestion, text extraction, chunking, dense vector embeddings (`all-MiniLM-L6-v2`), and BM25 lexical retrieval execute locally on your infrastructure, queries that pass the similarity distance threshold transmit the user question and the retrieved document context excerpts over HTTPS to Google's Gemini API for answer generation.
-- **API Key Confidentiality:** The `GEMINI_API_KEY` must be treated as a sensitive secret. It is loaded strictly into the backend server environment and should never be committed to version control, embedded in client-side bundles, or shared publicly.
-- **Confidential & Regulated Data:** Organizations should carefully review Google Cloud's data governance, terms of service, and retention policies applicable to their specific Gemini API account/tier before indexing confidential, sensitive, or regulated documents. The application cannot independently guarantee that data is never retained or reviewed; this depends on the external provider's applicable policies and terms.
-
-### Known Architectural Limitations
-- **External Cloud API Dependency:** Answer generation relies on an external cloud LLM (Google Gemini). Grounding prompts containing user questions and retrieved document passages leave the local environment during generation requests.
-- **Semantic Prompt Injection:** Delimiter sanitization is strictly a structural boundary mitigation against tag escaping; it does **not** provide complete prompt-injection protection. Semantic prompt injection remains possible (for example, indirect instructions embedded in authentic document text that attempt to persuade the model to disregard instructions).
-- **Single-Tenant Storage:** Operates in a single-tenant storage structure without multi-tenant cryptographic partitioning or row-level access control.
-- **Synchronous Ingestion:** PDF ingestion runs synchronously within the HTTP request thread. Large documents (100+ pages) will hold open the HTTP connection.
-- **In-Memory BM25 Index:** The BM25 index is stored in process memory and refreshed dynamically from ChromaDB. Not designed for distributed multi-node horizontal scaling.
-- **PDF Only:** Currently supports PDF documents only. Scanned image-only PDFs without a text layer are rejected by design.
+- **AWS Production Target:** Staged EC2 / ECS deployment running multi-container workloads, hardened Nginx TLS proxy, encrypted EBS volumes, and automated S3 database backup syncing.
+- **Kubernetes / Auto-scaling:** Horizontal scaling of inference workers and stateful sets for distributed vector storage.
+- **Advanced Verification:** Integrating NLI (Natural Language Inference) models for formal semantic entailment scoring on generated citations.
+- **Managed Vector Store Support:** Exploration of managed vector backends (pgvector, Qdrant) for high-scale enterprise knowledge bases.
 
 ---
 
-## 📌 Planned Roadmap
+## 📊 Production Observability & Metrics
 
-The following capabilities are **not yet implemented** and represent future milestones:
-- [ ] **Multi-Format Ingestion:** Support for DOCX, PPTX, and TXT files.
-- [ ] **OCR Ingestion Engine:** Tesseract or cloud OCR integration for scanned, image-only documents.
-- [ ] **Asynchronous Task Queue:** Background worker queue (Celery + Redis) for asynchronous multi-page ingestion.
-- [ ] **Distributed Lexical Index:** External search cluster (Tantivy or Elasticsearch) replacing in-memory BM25.
-- [ ] **Authentication & RBAC:** Multi-tenant role-based access control and user authentication.
-- [ ] **Agentic Workflows:** Autonomous multi-hop reasoning and external workflow orchestration (e.g. n8n).
+The backend exposes a standard Prometheus exposition endpoint at `/metrics` (accessible via reverse proxy at `http://localhost:3000/metrics` or `http://localhost:8000/metrics`):
+- `http_requests_total{method, path, status}`
+- `http_request_duration_seconds{method, path}` (Histogram)
+- `rag_queries_total{workflow, status}`
+- `rag_query_duration_seconds{workflow}` (Histogram)
+- `rag_retrieval_duration_seconds` (Histogram)
+- `rag_reranking_duration_seconds` (Histogram)
+- `rag_verification_status_total{status}`
+- `document_ingestion_total{doc_type, status}`
+- `process_resident_memory_bytes` & `process_uptime_seconds`
+
+---
+
+## 📚 Documentation Index
+
+| Guide | Description |
+| :--- | :--- |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | In-depth technical architecture, data flows, and Mermaid diagrams |
+| [LOCAL_SETUP.md](docs/LOCAL_SETUP.md) | Comprehensive local development, Docker, and testing setup guide |
+| [FUTURE_SCOPE.md](docs/FUTURE_SCOPE.md) | Planned cloud deployment architectures, scaling roadmap, and enhancements |
+| [SECURITY.md](docs/SECURITY.md) | Security specifications, tenant isolation, RBAC, and threat mitigations |
+| [EVALUATION.md](docs/EVALUATION.md) | Offline evaluation framework, RAG Triad methodology, and test results |
+| [DEMO_GUIDE.md](docs/DEMO_GUIDE.md) | Step-by-step reproducible demonstration script for all 10 platform scenarios |
+| [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) | Architectural trade-offs, scaling limits, and legacy chunk audit findings |
 
 ---
 
 ## 📄 License
 
-This project is licensed under the Apache 2.0 License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.

@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from app.ingestion.pdf_loader import extract_text_from_pdf
+from app.config import get_documents_dir
+from app.ingestion.loaders.factory import get_loader
 from app.processing.chunker import chunk_documents
 from app.embeddings.embedder import Embedder
 from app.vectorstore.chroma_store import ChromaVectorStore
-from app.config import get_documents_dir
 
 
 DOCUMENTS_DIR = get_documents_dir()
@@ -12,30 +12,40 @@ DOCUMENTS_DIR = get_documents_dir()
 
 def main():
 
-    pdf_files = sorted(DOCUMENTS_DIR.glob("*.pdf"))
+    supported_extensions = {".pdf", ".docx", ".txt"}
+    doc_files = [
+        f for f in DOCUMENTS_DIR.iterdir()
+        if f.is_file() and f.suffix.lower() in supported_extensions
+    ]
+    doc_files = sorted(doc_files, key=lambda p: p.name.lower())
 
-    if not pdf_files:
-        print("No PDF files found.")
+    if not doc_files:
+        print("No supported documents found (PDF, DOCX, TXT).")
         return
 
-    print(f"Found {len(pdf_files)} PDF files.\n")
+    print(f"Found {len(doc_files)} document(s).\n")
 
     embedder = Embedder()
     vector_store = ChromaVectorStore()
 
-    total_pages = 0
+    total_units = 0
     total_chunks = 0
+    successful_docs = 0
 
-    for pdf_path in pdf_files:
+    for doc_path in doc_files:
 
         print("=" * 70)
-        print(f"Processing: {pdf_path.name}")
+        print(f"Processing: {doc_path.name}")
         print("=" * 70)
 
         try:
-            pages = extract_text_from_pdf(str(pdf_path))
+            loader = get_loader(str(doc_path))
+            units = loader.load(str(doc_path))
 
-            chunks = chunk_documents(pages)
+            for unit in units:
+                unit["source"] = doc_path.name
+
+            chunks = chunk_documents(units)
 
             texts = [
                 chunk["text"]
@@ -45,14 +55,18 @@ def main():
             embeddings = embedder.embed_documents(texts)
 
             vector_store.add_documents(
-                chunks,
-                embeddings,
+                chunks=chunks,
+                embeddings=embeddings,
             )
 
-            total_pages += len(pages)
+            total_units += len(units)
             total_chunks += len(chunks)
+            successful_docs += 1
 
-            print(f"Pages extracted : {len(pages)}")
+            doc_type = doc_path.suffix.lower().lstrip(".")
+            unit_label = "Pages" if doc_type == "pdf" else "Units"
+            print(f"Type            : {doc_type.upper()}")
+            print(f"{unit_label} extracted : {len(units)}")
             print(f"Chunks created  : {len(chunks)}")
             print("Status          : SUCCESS\n")
 
@@ -65,10 +79,11 @@ def main():
     print("INGESTION SUMMARY")
     print("=" * 70)
 
-    print(f"Documents processed : {len(pdf_files)}")
-    print(f"Total pages        : {total_pages}")
-    print(f"Total chunks       : {total_chunks}")
-    print(f"Vector DB chunks   : {vector_store.count()}")
+    print(f"Documents found     : {len(doc_files)}")
+    print(f"Successfully loaded : {successful_docs}")
+    print(f"Total units/pages   : {total_units}")
+    print(f"Total chunks        : {total_chunks}")
+    print(f"Vector DB chunks    : {vector_store.count()}")
 
 
 if __name__ == "__main__":
